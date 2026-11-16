@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Blender + HyperFrames · amostra</title>
+<script src="gsap.min.js"></script><style>
+@font-face{font-family:BlenderCompositeMono;src:url('assets/mono.ttf')}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:INK}
+#blender-composite{position:relative;width:100%;height:100%;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;right:7.5%;top:8%;padding:12px 18px;background:PAPER;color:INK;font-family:BlenderCompositeMono,monospace;font-size:FONTSIZEpx;letter-spacing:1px}
+</style></head><body>
+<div id="blender-composite" data-composition-id="blender-composite" data-width="WIDTH" data-height="HEIGHT" data-duration="DURATION">
+<video id="render3d" class="clip" src="assets/render3d.mp4" muted playsinline data-start="0" data-duration="DURATION" data-track-index="0"></video>
+<div class="badge">BLENDER + HYPERFRAMES</div>
+</div><script>
+window.__timelines=window.__timelines||{};
+window.__timelines['blender-composite']=gsap.timeline({paused:true}).fromTo('.badge',{y:-12},{y:0,duration:.6,ease:'power2.out'},.1);
+</script></body></html>

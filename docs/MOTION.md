@@ -1,9 +1,19 @@
-# Concat + Remotion + HyperFrames
+# Concat + Blender + Remotion + HyperFrames
 
-Concat é o editor de montagem. Remotion e HyperFrames são criadores opcionais
-de cenas, títulos e animações importáveis. A central salva `engine` no pedido,
-nos planos e nos templates: `remotion`, `hyperframes` ou `both`. Em ambos,
-o plano decide qual motor gera cada cena. Um bloco pode ficar só no Concat.
+Concat é o editor de montagem e finalização. Blender cria elementos,
+personagens e texto 3D. Remotion e HyperFrames criam motion 2D e compõem os
+renders 3D quando necessário. Escolha os motores conforme cada cena, sem
+obrigar o uso de todos. O usuário autorizou essa escolha técnica livre.
+
+A central salva `engine`: `remotion`, `hyperframes`, `blender`, `both` ou `all`.
+`both` mantém seu significado anterior (Remotion + HyperFrames); `all` permite
+combinar os três criadores conforme a necessidade. O bloco pode indicar
+`auto`, `remotion`, `hyperframes`, `blender` ou `concat`. A escolha explícita
+do projeto continua tendo prioridade; Concat junta e finaliza todos os clipes.
+
+Leia [Blender na pipeline](BLENDER.md). A sequência PNG do Blender pode ir ao
+Remotion/HyperFrames; MP4 opaco pode entrar direto no Concat. `.blend` e fontes
+dos motions ficam preservados. Transparência exige conferência real dos canais.
 
 Execute `PREPARAR-MOTION.ps1 -Engine Ambos` para instalar e verificar os dois;
 também aceita Remotion ou HyperFrames. Precisa de Node 22+ e acesso à internet
@@ -51,6 +61,14 @@ compor sobre um apresentador, valide codec com alfa e suporte de importação;
 não trate preto como transparência. Evite repetir voz, trilha ou legenda ao
 combinar cenas de motores diferentes. Recursos e licenças dos frameworks
 continuam sujeitos aos termos dos seus distribuidores.
+
+## Kit editorial e identidade compartilhada
+
+O [Kit editorial](templates/editorial-kit/README.md) acrescenta título,
+card de dados e encerramento em HyperFrames. `motion/identity/editorial-v1/`
+contém DESIGN.md e tokens.json; o adaptador Remotion em `src/identity.ts`
+consome os mesmos tokens sem alterar templates anteriores. Os exemplos são
+sintéticos, silenciosos e opacos; montagem e entrega continuam no Concat.
 
 ## Direção editorial de película
 

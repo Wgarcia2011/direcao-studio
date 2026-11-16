@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         name = unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
         if name == 'api/health':
-            self.reply(200, {'app': 'direcao-central', 'editor': 'concat', 'motion': ['remotion', 'hyperframes']})
+            self.reply(200, {'app': 'direcao-central', 'editor': 'concat', 'motion': ['remotion', 'hyperframes', 'blender']})
         elif name in PUBLIC and (CENTRAL / name).is_file():
             self.reply(200, (CENTRAL / name).read_bytes(), mimetypes.guess_type(name)[0] or 'application/octet-stream')
         else:

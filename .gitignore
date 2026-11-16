@@ -28,6 +28,8 @@
 *.mp3
 *.gif
 /projetos/
+/videos/
+*.local.json
 /Renders/
 /backups/
 /versoes-do-editor/
@@ -53,3 +55,12 @@ editor/src/crates/concat-media/fixtures/*.ts
 /motion/remotion/public/fonts/
 /motion/remotion/public/projects/
 /motion/remotion/templates/biblioteca/qa/
+
+# Cenas/modelos e sequências locais do Blender; versionar apenas scripts/planos.
+*.blend
+*.blend1
+*.blend2
+*.fbx
+*.glb
+*.gltf
+**/.blender-user/

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "templateId": "editorial-3d",
+  "subject": "elementos",
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "duration": 4,
+  "title": "Direção em\ntrês dimensões.",
+  "brand": "DIREÇÃO STUDIO",
+  "fixture": true,
+  "transparent": false
+}

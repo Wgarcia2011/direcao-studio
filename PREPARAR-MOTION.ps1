@@ -1,6 +1,10 @@
-param([ValidateSet('Remotion','HyperFrames','Ambos')][string]$Engine = 'Ambos')
+param([ValidateSet('Remotion','HyperFrames','Blender','Ambos','Todos')][string]$Engine = 'Ambos')
 $ErrorActionPreference = 'Stop'
-$folders = if ($Engine -eq 'Ambos') { @('remotion','hyperframes') } else { @($Engine.ToLowerInvariant()) }
+$folders = if ($Engine -in @('Ambos','Todos')) { @('remotion','hyperframes') } elseif ($Engine -eq 'Blender') { @() } else { @($Engine.ToLowerInvariant()) }
+if ($Engine -in @('Blender','Todos')) {
+    & python (Join-Path $PSScriptRoot 'scripts/blender_motion.py') doctor
+    if ($LASTEXITCODE -ne 0) { throw 'Blender nao encontrado. Instale pelo site oficial ou configure BLENDER_EXECUTABLE.' }
+}
 foreach ($folder in $folders) {
     Push-Location (Join-Path $PSScriptRoot "motion/$folder")
     try {

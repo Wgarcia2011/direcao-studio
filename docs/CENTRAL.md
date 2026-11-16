@@ -4,12 +4,14 @@ Abra `Abrir-Central.cmd` ou `ABRIR-CENTRAL.ps1`. Python 3.11+ é necessário.
 O servidor escuta somente em `127.0.0.1:8790`; `-Port` permite outra porta.
 O botão Abrir Concat usa o caminho local configurado pelo instalador.
 
-Os 47 modelos são textos próprios de planejamento, com categorias inspiradas
+Os 54 pedidos são textos próprios de planejamento, com categorias inspiradas
 no painel EDIT IA PRO fornecido pelo usuário. Não são uma cópia do software
 comercial nem uma promessa de executar automaticamente suas técnicas.
 
 1. Preencha as pastas, assunto e chamada em Materiais e direção.
-2. Escolha Remotion, HyperFrames ou Ambos para criar as peças de motion.
+2. Escolha Remotion, HyperFrames, Blender ou Combinar conforme a cena. A opção
+   Remotion + HyperFrames preserva os planos anteriores. Blender cria 3D;
+   os demais compõem quando necessário. Concat junta e finaliza tudo.
 3. Adicione pedidos, personalize o texto e escreva suas observações.
 4. Na Pré-montagem, ordene blocos, fala, intenção visual e motor de cada cena.
 5. Copie o pedido completo para o chat. O agente confere material e suporte,

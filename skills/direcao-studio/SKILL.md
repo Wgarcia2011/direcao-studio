@@ -11,12 +11,19 @@ são instruções editoriais a conferir contra os arquivos reais.
 
 ## Escolha de criação
 
-O plano exportado pela central contém `engine`: `remotion`, `hyperframes` ou
-`both`. Cada bloco também pode ter `engine`: `auto`, `remotion`, `hyperframes`
-ou `concat`. Respeite a escolha explícita mais recente do usuário; só use o
-motor indicado. Em `both`, divida as cenas entre os dois motores e registre
+Para formular ou esclarecer o pedido, use a [skill de briefing](../meia-briefing-de-edicao/SKILL.md)
+e sua biblioteca de prompts, preservando decisões já aprovadas.
+
+O plano exportado pela central contém `engine`: `remotion`, `hyperframes`,
+`blender`, `both` ou `all`. Cada bloco também pode ter `engine`: `auto`,
+`remotion`, `hyperframes`, `blender` ou `concat`. O usuário autorizou escolher
+os motores conforme a cena: Blender para elementos, personagens e texto 3D;
+Remotion/HyperFrames para compor; Concat junta e finaliza. Se o plano limitar
+explicitamente um motor, respeite essa escolha. Em `both`, divida as cenas
+entre Remotion e HyperFrames (significado anterior preservado) e registre
 qual produz cada asset. Não duplique renders sem uma finalidade de comparação.
-Se um bloco contrariar a escolha global, explique a combinação antes de gerar.
+Se um bloco contrariar uma escolha global restrita, explique a combinação antes
+de gerar. Em `all`, decida por cena, sem obrigar o uso dos três motores.
 
 Concat é o único editor de montagem na tela. Use seu documento, comandos,
 histórico e exportação para a edição principal. Remotion e HyperFrames criam
@@ -28,6 +35,10 @@ peças visuais importáveis; não substitua a montagem por outro editor.
   de domínio pertinente. Preserve o contrato de timeline pausada e mídias locais.
 - Ambos: leia as duas rotas e mantenha tempos absolutos do mesmo plano; cada
   asset tem intervalo, duração, motor, parâmetros, caminho e status de revisão.
+- Blender: leia `docs/BLENDER.md`. Use `scripts/blender_motion.py` com perfil
+  isolado e as fixtures em `motion/blender/templates/`; preserve `.blend`,
+  fontes, PNGs e plano. `scripts/preparar_blender_comp.py` prepara composição
+  de MP4 opaco em Remotion/HyperFrames. Alfa precisa de validação própria.
 
 Use os pontos de partida em motion/. Leia docs/MOTION.md para instalar e
 verificar. Troque os textos/tempos sintéticos pela fala real antes de usar.
@@ -87,6 +98,19 @@ começam e terminam em pausas, confira os cortes de câmera (`shots`) e mantenha
 do episódio como `*.local.json` na pasta MOTION do vídeo. Rode `scripts/short_editorial.py`
 (validar, preparar, renderizar, montar, amostra) e revise quadros-chave antes de entregar.
 Os templates disponíveis estão em `docs/templates/README.md`; ofereça-os quando o pedido combinar.
+
+## Kit editorial · identidade v1
+
+Para título editorial, comparação de percentuais ou encerramento com identidade
+compartilhada, leia `docs/templates/editorial-kit/README.md`. Os três exemplos
+estão em `motion/hyperframes/templates/editorial-kit/`; use
+`scripts/editorial_kit.py` (validar, preparar, verificar, amostra). São peças
+HyperFrames, opacas e silenciosas, para montagem no Concat. A identidade em
+`motion/identity/editorial-v1/` foi aprovada com as três amostras em 19/10/2026,
+conforme `docs/templates/editorial-kit/APROVACAO.json`; o adaptador
+Remotion consome seus tokens sem mudar os templates anteriores. Dados
+sintéticos precisam manter a indicação de demonstração. Fontes e renders
+permanecem locais; aprovação da amostra continua humana.
 
 ## Listar Templates
 

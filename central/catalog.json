@@ -408,6 +408,14 @@
     "check": false
   },
   {
+    "id": "blender-motion-3d",
+    "category": "Animação",
+    "title": "Blender · elementos, personagens e texto 3D",
+    "description": "Crie peças 3D, componha com Remotion/HyperFrames e finalize no Concat.",
+    "prompt": "Use docs/BLENDER.md para planejar elementos, personagens ou texto em 3D para {videos}. Escolha os motores conforme a necessidade: Blender para modelagem/animação, Remotion e HyperFrames para composição de renders 3D com motion 2D, Concat para juntar e finalizar. Para testar, use os três planos sintéticos em motion/blender/templates com scripts/blender_motion.py. Preserve .blend, sequência PNG, fontes de composição, dimensões, fps e tempos. PNG RGBA só entra como transparência após conferir os canais e a composição; MP4 é opaco. Gere uma amostra e aguarde minha revisão da versão atual.",
+    "check": false
+  },
+  {
     "id": "caderno-3d-threejs",
     "category": "Animação",
     "title": "Caderno 3D · Three.js",

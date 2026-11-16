@@ -4,14 +4,25 @@ Skills auxiliares GSAP, LottieFiles motion-design e Three.js:
 leia docs/SKILLS-MOTION.md e consulte as entradas em .agents/skills sob demanda.
 São apoio à direção/criação; Concat continua o único editor de montagem.
 
+Para preparar ou esclarecer pedidos de edição, leia
+skills/meia-briefing-de-edicao/SKILL.md. A biblioteca de prompts genéricos
+e a instalação portátil estão vinculadas nessa skill.
+
 Responda em português. Leia README.md e docs/CLI.md antes de operar.
 Concat é o único editor. Abra com INICIAR.ps1; pelo chat use
 `python scripts/concat_rpc.py`. Não inicie o antigo app/server.py.
 
 Central: ABRIR-CENTRAL.ps1. Para criação de motions use a escolha explícita
-do usuário/plano: Remotion, HyperFrames ou ambos, por meio da skill
+do usuário/plano: Blender, Remotion, HyperFrames ou combinação, por meio da skill
 skills/direcao-studio/SKILL.md e docs/MOTION.md. A montagem principal continua
 no Concat. A cópia comercial em skills-locais é privada e não acompanha o Git.
+
+O usuário autorizou escolher os criadores conforme a cena: Blender para
+elementos, personagens e textos 3D; Remotion/HyperFrames para compor; Concat
+para juntar e finalizar tudo. Leia docs/BLENDER.md. Planos `both` preservam
+Remotion + HyperFrames; `all` permite os três sem exigir usar todos. Novas
+amostras continuam exigindo revisão humana. O kit editorial v1 tem aprovação
+registrada em docs/templates/editorial-kit/APROVACAO.json para os hashes atuais.
 
 Preserve originais e contexto da fala. Nunca envie mídias ou tokens a serviços
 externos. Nunca leia ou imprima o token em saídas; o cliente autentica internamente.

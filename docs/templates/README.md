@@ -3,6 +3,13 @@
 Templates prontos para reutilizar em novas edições. Cada um tem código no
 repositório, exemplo sintético e um caminho para usar pela central ou pelo chat.
 
+## Prompts de referência
+
+[Quatro prompts de motion](prompts-motion/README.md), transcritos das capturas
+enviadas em 20/10/2026: Showreel de motion, Lançamento de app, Tipografia cinética
+e Interfaces em movimento. Templates textuais para adaptar em novos pedidos;
+ainda não possuem composição ou render validado.
+
 ## Templates principais
 
 | Template | Formato | Para quê | Motores | Pedido na central |
@@ -14,6 +21,10 @@ repositório, exemplo sintético e um caminho para usar pela central ou pelo cha
 | [Editorial Film](editorial-film/README.md) | 9:16 | película, tipografia, legendas e painel com fotos; amostra sintética de 12 s | HyperFrames; requer pacote privado local | Animação → Editorial Film |
 
 ## Biblioteca de motion
+
+[Blender 3D](../BLENDER.md): bases sintéticas de elementos, personagem
+articulado por pivôs e texto extrudado; cena `.blend`, PNGs e MP4 local.
+Composição opcional em Remotion/HyperFrames; montagem final no Concat.
 
 [Kit editorial · identidade v1](editorial-kit/README.md): três templates
 HyperFrames — **Título editorial**, **Card de dados** e **Encerramento** —

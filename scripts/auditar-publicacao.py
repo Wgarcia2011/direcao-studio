@@ -6,17 +6,25 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_DIRS = {'vendor', 'target', 'node_modules', '__pycache__', '.venv',
                   'portable', 'projetos', 'Renders', 'backups', 'versoes-do-editor',
-                  'skills-locais', '.models', 'app', 'kit'}
+                  'skills-locais', '.models', 'app', 'kit', '.blender-user', 'videos'}
 FORBIDDEN_EXT = {'.mp4', '.mov', '.webm', '.mkv', '.avi', '.m4v', '.mpeg', '.mpg',
                  '.m2ts', '.wmv', '.flv', '.gif', '.mts', '.vob', '.ogv', '.3gp',
                  '.mp3', '.wav', '.flac', '.aac', '.onnx', '.bin', '.exe', '.dll',
-                 '.msi', '.zip', '.log', '.pyc'}
+                 '.msi', '.zip', '.log', '.pyc', '.blend', '.blend1', '.blend2',
+                 '.fbx', '.glb', '.gltf'}
 
 
 def problem(relative, path):
     if FORBIDDEN_DIRS.intersection(relative.parts):
         return True
     if relative.name in {'config.local.json', 'settings.json', 'dados-privados.json'}:
+        return True
+    if relative.name.endswith('.local.json'):
+        return True
+    if any(relative.as_posix().startswith(prefix) for prefix in (
+        'motion/remotion/public/local/', 'motion/remotion/public/fonts/',
+        'motion/remotion/public/motion-assets/', 'motion/remotion/public/projects/',
+    )):
         return True
     if any(part.startswith('.env') and part != '.env.example' for part in relative.parts):
         return True

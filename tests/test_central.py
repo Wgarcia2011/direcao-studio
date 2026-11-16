@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+import shutil
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('central', ROOT / 'scripts/central_server.py')
@@ -13,8 +15,8 @@ class CentralTests(unittest.TestCase):
     def test_catalog_has_unique_templates_and_no_private_values(self):
         raw = (ROOT / 'central/catalog.json').read_text(encoding='utf-8')
         data = json.loads(raw)
-        self.assertEqual(len(data), 53)
-        self.assertEqual(len({x['id'] for x in data}), 53)
+        self.assertEqual(len(data), 54)
+        self.assertEqual(len({x["id"] for x in data}), 54)
         self.assertNotIn('wagnergarcia2011', raw)
         self.assertNotIn('D:\\Wagner', raw)
         self.assertTrue(all(x['prompt'] and x['title'] for x in data))
@@ -28,6 +30,10 @@ class CentralTests(unittest.TestCase):
         self.assertTrue(central.allowed_host('127.0.0.1:8790', 8790))
         self.assertFalse(central.allowed_host('attacker.example:8790', 8790))
         self.assertFalse(central.allowed_host('127.0.0.1:8791', 8790))
+
+    @unittest.skipUnless(shutil.which('node'), 'Node opcional para teste da central')
+    def test_engine_roundtrip_and_request(self):
+        subprocess.run(['node', 'tests/central_engines.cjs'], cwd=ROOT, check=True, capture_output=True)
 
 
 if __name__ == '__main__':
