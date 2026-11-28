@@ -28,6 +28,48 @@ modo offline e um perfil isolado `.blender-user/` dentro da cópia de trabalho.
 Não carregam nem alteram add-ons/configurações pessoais. Sem API Tripo, sem
 serviços externos e sem custo de geração de modelos neste recorte.
 
+## Blender ao vivo pelo MCP (modo interativo)
+
+Além do fluxo headless acima, o Claude Code tem o servidor MCP
+[MCP for Blender](https://github.com/ahujasid/mcp-for-blender) (pacote PyPI
+`mcp-for-blender`, antigo `blender-mcp`) registrado no escopo do usuário como
+`Blender`. Ele controla o **Blender aberto na janela**, com o perfil pessoal,
+via socket local `localhost:9876`. Use-o para criar e ajustar cenas olhando o
+resultado (`look`), montar personagens/textos 3D sob medida e iterar com o
+usuário. O fluxo headless continua sendo o caminho reprodutível de render.
+
+Instalação/atualização (uma vez por versão do Blender; rode com o Blender fechado):
+
+```powershell
+uvx mcp-for-blender@latest install-addon
+uvx mcp-for-blender addon-paths
+```
+
+No Blender: Edit → Preferences → Add-ons → ativar **Interface: MCP for Blender**;
+na Viewport 3D, tecla N → aba **MCP for Blender** → **Start MCP Server**. No chat,
+comece por `get_addon_status` e `get_scene_info`. Depois de atualizar o pacote
+ou o addon, reinicie o Blender e o Claude Code.
+
+Configuração em `~/.claude.json` (fora do Git): `uvx mcp-for-blender` com
+`BLENDER_HOST=localhost`, `BLENDER_PORT=9876` e `DISABLE_TELEMETRY=true`.
+Mantenha a telemetria desligada e o servidor só em localhost: o socket não tem
+autenticação e executa Python arbitrário.
+
+Regras deste projeto para o MCP:
+
+- Salve o `.blend` do usuário antes de mutações; trabalhe numa cópia nova em
+  `Renders/<projeto>/` ou `projetos/`, nunca sobre originais.
+- Poly Haven, Sketchfab, Poly Pizza e `generate_3d` (Hyper3D, Hunyuan, Tripo,
+  Meshy, World Labs) são serviços externos: só com pedido explícito do usuário
+  para aquela cena. Nunca envie mídias pessoais como referência de geração.
+  `generate_3d` pode consumir créditos. Chaves ficam nas preferências do addon
+  ou em variáveis de ambiente, nunca no repositório ou no chat.
+- Entrega: salve `cena.blend` e renderize a sequência PNG (RGBA quando houver
+  sobreposição) numa pasta nova; codifique com `blender_motion.py amostra` ou
+  ffmpeg `h264_nvenc`, componha em Remotion/HyperFrames se preciso e finalize
+  no Concat. A revisão humana da amostra continua obrigatória.
+- Em timeout, confira o estado com `get_scene_info`/`look` antes de repetir.
+
 ## Três fixtures de partida
 
 | Plano em `motion/blender/templates/` | Conteúdo |

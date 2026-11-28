@@ -19,7 +19,8 @@ no Concat. A cópia comercial em skills-locais é privada e não acompanha o Git
 
 O usuário autorizou escolher os criadores conforme a cena: Blender para
 elementos, personagens e textos 3D; Remotion/HyperFrames para compor; Concat
-para juntar e finalizar tudo. Leia docs/BLENDER.md. Planos `both` preservam
+para juntar e finalizar tudo. Leia docs/BLENDER.md (inclui o MCP `Blender`
+para trabalho ao vivo no Blender aberto; serviços externos dele só com pedido explícito). Planos `both` preservam
 Remotion + HyperFrames; `all` permite os três sem exigir usar todos. Novas
 amostras continuam exigindo revisão humana. O kit editorial v1 tem aprovação
 registrada em docs/templates/editorial-kit/APROVACAO.json para os hashes atuais.
