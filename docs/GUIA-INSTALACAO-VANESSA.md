@@ -219,6 +219,98 @@ Regras importantes (o Claude já segue, mas é bom saber):
 
 ---
 
+## 8.1 Extras que deixam o Claude mais completo (opcionais)
+
+Faça só os que for usar. Em todos, se travar, **peça ao Claude no chat** — ele
+segue a documentação do projeto e faz junto com você.
+
+### A) Blender ao vivo (o Claude monta cenas 3D no Blender aberto)
+
+É o que permite pedir coisas como *"faça um boneco 3D caindo da moto"* e o
+Claude construir a cena olhando o resultado.
+
+1. Instale o `uv` (se ainda não fez no passo 6) e **feche/reabra o PowerShell**:
+
+   ```powershell
+   winget install --id astral-sh.uv -e
+   ```
+
+2. Com o **Blender fechado**, instale o complemento:
+
+   ```powershell
+   uvx mcp-for-blender@latest install-addon
+   ```
+
+3. Abra o Blender → **Edit → Preferences → Add-ons** → ative
+   **Interface: MCP for Blender**. Na área 3D aperte **N** → aba
+   **MCP for Blender** → **Start MCP Server**. (Faça esse "Start" sempre que
+   abrir o Blender para trabalhar com o Claude.)
+
+4. Ligue o Blender ao Claude. No app Claude (aba Code, pasta do projeto),
+   escreva:
+
+   > Configure o MCP do Blender no meu Claude conforme docs/BLENDER.md,
+   > com telemetria desligada.
+
+   O Claude registra o servidor `Blender` (comando `uvx mcp-for-blender`,
+   `BLENDER_HOST=localhost`, `BLENDER_PORT=9876`, `DISABLE_TELEMETRY=true`).
+   **Feche e abra o app Claude** depois. Para testar, peça:
+   *"Veja o status do Blender"*.
+
+> Segurança: o servidor só escuta no seu próprio PC (`localhost`). Bancos de
+> modelos 3D e geradores por IA dentro do Blender são serviços externos: o
+> Claude só usa quando você pedir.
+
+### B) Voz de narração local (Kokoro, grátis, roda no seu PC)
+
+Para Shorts narrados sem pagar serviço de voz. Peça no chat:
+
+> Instale a voz local Kokoro em português (pt-BR) para narração, num ambiente
+> Python separado, usando a placa de vídeo se eu tiver NVIDIA.
+
+Vozes boas em português: **`pf_dora`** (feminina) e **`pm_santa`** (masculina).
+Para conferir a pronúncia, o Claude transcreve o áudio de volta com o
+faster-whisper e troca palavras que saírem erradas.
+
+### C) Imagens e sons por IA (Kie.ai — pago por crédito, conta sua)
+
+1. Crie sua conta em https://kie.ai e gere uma **chave de API** lá.
+2. Guarde a chave **só no Windows**, nunca no chat nem em arquivo. No
+   PowerShell, troque `SUA_CHAVE` pela sua e aperte Enter:
+
+   ```powershell
+   setx KIE_API_KEY "SUA_CHAVE"
+   ```
+
+3. Feche e abra o app Claude. A partir daí o Claude consegue gerar imagens
+   (ex.: GPT Image econômico, ~5 créditos) e efeitos sonoros (~2,5 créditos
+   por pedido), e **avisa o custo** antes.
+
+---
+
+## 8.2 Como pedir (exemplos que já funcionam)
+
+Escreva no chat do app Claude, com a pasta do projeto aberta:
+
+| Você quer | Escreva algo como |
+|---|---|
+| Ver os modelos prontos | **Listar Templates** |
+| Short educativo 3D | *"Faça um Short 9:16 de 45 s com bonecos 3D sobre o que fazer se alguém desmaiar. Confira os fatos em fontes oficiais e me mostre o roteiro antes."* |
+| Intro do canal | *"Crie uma intro de 3 s para meu canal, 16:9 e 9:16, com a paleta do canal."* |
+| Vídeo de oração | *"Monte um Short narrado com a voz pf_dora para o Salmo 23, no estilo papel."* |
+| Ajustar algo | *"No segundo 12, a legenda ficou cortada; corrija só esse trecho."* |
+
+Como o Claude trabalha (para você saber o que esperar):
+
+1. Pesquisa e escreve o **plano + roteiro** → você aprova.
+2. Gera narração, cena 3D, textos e sons, e manda uma **amostra**.
+3. Você aprova ou pede ajustes. Só depois ele prepara a versão final.
+4. Postar no YouTube: o Claude preenche título, descrição, tags e
+   configurações no navegador do app, mas **quem escolhe o arquivo e decide
+   publicar é você**.
+
+---
+
 ## 9. O que NÃO vem pelo GitHub (é normal)
 
 Ficam só no PC do Wagner, por serem pessoais, pesados ou privados:
@@ -227,6 +319,12 @@ Ficam só no PC do Wagner, por serem pessoais, pesados ou privados:
 - Fontes, ilustrações e assets de alguns templates
   (`motion/remotion/public/...`). Templates que dependem deles avisam no
   próprio README; o Wagner pode te passar à parte o que precisar.
+- O kit de bonecos 3D dos Shorts educativos (personagens, bebê, veículos,
+  esqueleto de raio X) e as cenas já feitas ficam em `E:\claude\blender` no PC
+  do Wagner. Se quiser os mesmos personagens, peça a pasta `kit` a ele; sem
+  ela, o Claude cria bonecos novos do zero.
+- A voz Kokoro, o faster-whisper e o complemento do Blender são instalados no
+  seu PC pelos passos do 8.1 — não são copiados.
 - A versão comercial privada da skill EDIT IA PRO (`skills-locais/`). A versão
   adaptada pública já vem em `skills/direcao-studio`.
 - Chaves de serviços (ex.: geração de imagens). **Use as suas próprias**, nunca
