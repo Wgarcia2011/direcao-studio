@@ -12,13 +12,13 @@ if ($ExecutavelLocal) {
     $vendor = Join-Path $PSScriptRoot 'vendor'
     New-Item -ItemType Directory -Force -Path $vendor | Out-Null
     if (-not $PacoteMSI) {
-        $PacoteMSI = Join-Path $vendor 'Concat-0.2.7-windows-x86_64.msi'
+        $PacoteMSI = Join-Path $vendor 'Concat-0.2.13-windows-x86_64.msi'
         if (-not (Test-Path -LiteralPath $PacoteMSI)) {
-            Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/jub0t/Concat/releases/download/v0.2.7/Concat-0.2.7-windows-x86_64.msi' -OutFile $PacoteMSI
+            Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-windows-x86_64.msi' -OutFile $PacoteMSI
         }
     }
     $PacoteMSI = (Resolve-Path -LiteralPath $PacoteMSI).Path
-    $expected = '3F9EDBECC9191503CE9CED58F5B2B603E462B256FA4E27FEF9EE746083D84CC2'
+    $expected = 'C4548F520D385E0C59F6881D3CAFF2D582F67DA26DD4A9DAD85AD89F110FFE4D'
     if ((Get-FileHash -LiteralPath $PacoteMSI -Algorithm SHA256).Hash -ne $expected) {
         throw 'Checksum do MSI incorreto. Nada foi executado; remova o pacote e tente novamente.'
     }

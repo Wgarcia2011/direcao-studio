@@ -13,7 +13,7 @@ anterior sem reescrever histórico.
 Os 887 arquivos em editor/ vieram da pasta fornecida, commit upstream
 `afe8383cef9ec0ce17b4c8f438292d848fbfaf21`. Os workflows upstream de release,
 configurações de agentes, arquivos de design .af e o modelo binário foram
-omitidos. A versão executável oficial 0.2.7 pode diferir desse snapshot.
+omitidos. A versão executável oficial 0.2.13 pode diferir desse snapshot.
 Hashes individuais registram os blobs originais e os arquivos publicados,
 com finais de linha de texto normalizados para LF. Não houve alteração de
 lógica nem da interface nativa.

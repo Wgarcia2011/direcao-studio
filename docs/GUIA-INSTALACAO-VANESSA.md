@@ -98,7 +98,7 @@ cd $HOME\Documents\direcao-studio
 powershell -ExecutionPolicy Bypass -File .\INSTALAR.ps1
 ```
 
-Ele baixa o Concat 0.2.7 oficial, confere a assinatura (SHA256) e guarda em
+Ele baixa o Concat 0.2.13 oficial, confere a assinatura (SHA256) e guarda em
 `vendor\concat`. Não instala serviço nenhum no Windows. No final aparece
 *"Configurado."*
 
@@ -356,7 +356,7 @@ motion, rode de novo o passo 5.
 |---|---|
 | "não é reconhecido como comando" | Feche e reabra o PowerShell; se persistir, reinicie o PC. |
 | "execução de scripts está desabilitada" | Use sempre o formato `powershell -ExecutionPolicy Bypass -File ...` deste guia. |
-| `INSTALAR.ps1` diz "Checksum incorreto" | Apague `vendor\Concat-0.2.7-windows-x86_64.msi` e rode de novo. |
+| `INSTALAR.ps1` diz "Checksum incorreto" | Apague `vendor\Concat-0.2.13-windows-x86_64.msi` e rode de novo. |
 | `INSTALAR.ps1` diz "Distribuição existente" | O Concat já está instalado; só rode `INICIAR.ps1`. |
 | Central não abre | Confira `python --version` (3.11+) ou tente `.\ABRIR-CENTRAL.ps1 -Port 8791`. |
 | "Blender não encontrado" | Instale o Blender (passo 1) ou peça ao Claude para configurar `BLENDER_EXECUTABLE`. |

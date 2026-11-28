@@ -27,3 +27,17 @@ existente e inclui CI para testes Rust de core/projeto. Nenhum vídeo pessoal
 foi usado como teste, convertido ou exportado nesta migração. As bases motion
 são exemplos sintéticos; não representam a conversão de todos os efeitos da
 skill comercial ou dos projetos antigos.
+
+## Atualização para 0.2.13 — 28/11/2026
+
+- MSI oficial `Concat-0.2.13-windows-x86_64.msi` com SHA256 conferido contra o
+  digest publicado no release (`C4548F52…FFE4D`), extraído ao lado da 0.2.7,
+  que foi preservada. `portable/` copiado (configurações, modelos), sem logs.
+- API real: `version` respondeu Concat 0.2.13, contrato 0.2, capacidades
+  `events`, `captions`, `models`, `speech`, `json-rpc`; o token existente foi aceito.
+- Fluxo sintético pela API: `project.create`, `media.import`, `edit.apply`
+  (`addTextClip`), `project.save`, `preview.frame` e `project.close` sem erro.
+- Novidades relevantes desde 0.2.7: servidor MCP embutido (`concat --mcp`),
+  `concat --schema` com o contrato em JSON Schema, lock de um processo por
+  pasta de projeto e recusa de tokens fracos. JSON-RPC sem mudança declarada.
+- O snapshot de fontes em `editor/` continua sendo o do commit `afe8383`.

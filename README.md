@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File .\INSTALAR.ps1
 powershell -ExecutionPolicy Bypass -File .\INICIAR.ps1
 ```
 
-O instalador baixa o MSI oficial **Concat 0.2.7 Windows x86_64**, verifica SHA256
+O instalador baixa o MSI oficial **Concat 0.2.13 Windows x86_64**, verifica SHA256
 e extrai em `vendor/concat`, sem instalar serviços nem exigir o antigo servidor.
 Para usar uma distribuição já existente, mantendo suas configurações:
 
@@ -74,7 +74,7 @@ Pipeline assistido por IA: [análise local, retomada, fila, manifesto, montagem 
 `editor/` contém 887 arquivos de código, recursos e documentação do Concat,
 copiados do commit `afe8383cef9ec0ce17b4c8f438292d848fbfaf21`, com hashes em
 `editor/UPSTREAM.json`. O código foi preservado, normalizando finais de linha
-de texto para LF; o manifesto registra hashes originais e publicados. O executável oficial 0.2.7
+de texto para LF; o manifesto registra hashes originais e publicados. O executável oficial 0.2.13
 é uma distribuição independente e **não foi compilado a partir desse snapshot**.
 
 ```powershell
