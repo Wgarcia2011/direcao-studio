@@ -20,6 +20,7 @@ repertório de película ao HyperFrames, com exemplo sintético e módulos priva
 
 Para instalar em outro computador, siga o [guia de instalação Windows](docs/INSTALACAO-WINDOWS.md),
 incluindo motores de motion, IA local e materiais que não acompanham o Git.
+Para quem não é técnico, há um [passo a passo simplificado](docs/GUIA-INSTALACAO-VANESSA.md).
 
 Para formular pedidos, use o [guia de briefing com 20 prompts genéricos](skills/meia-briefing-de-edicao/references/GUIA-DE-PEDIDOS.md).
 A [skill de briefing](skills/meia-briefing-de-edicao/SKILL.md) inclui uma amostra fictícia e
