@@ -7,6 +7,8 @@ import {BibliotecaCompositions} from './biblioteca';
 import {BlenderComposite,blenderCompositeDemo,validateBlenderComposite} from './BlenderComposite';
 import {CardsCadernoBlender,cardsCadernoBlenderDemo,validateCardsCadernoBlender} from './CardsCadernoBlender';
 import {InterfaceElementos3D,interfaceElementos3DDemo,validateInterfaceElementos3D} from './InterfaceElementos3D';
+import {LegendaCinetica,legendaCineticaDemo,validateLegendaCinetica} from './LegendaCinetica';
+import {LegendaPalavraAzul,legendaPalavraAzulDemo,validateLegendaPalavraAzul} from './LegendaPalavraAzul';
 
 export const Root: React.FC = () => <>
   <Composition id="DirecaoMotion" component={Motion} width={1080} height={1920}
@@ -27,5 +29,11 @@ export const Root: React.FC = () => <>
   <Composition id="InterfaceElementos3D" component={InterfaceElementos3D} width={1080} height={1920}
     fps={30} durationInFrames={180} defaultProps={interfaceElementos3DDemo}
     calculateMetadata={({props})=>{validateInterfaceElementos3D(props);return {width:props.width,height:props.height,durationInFrames:Math.round(props.duration*30)};}}/>
+  <Composition id="LegendaCinetica" component={LegendaCinetica} width={1080} height={1920}
+    fps={30} durationInFrames={240} defaultProps={legendaCineticaDemo}
+    calculateMetadata={({props})=>{validateLegendaCinetica(props);return {durationInFrames:Math.round(props.duration*30)};}}/>
+  <Composition id="LegendaPalavraAzul" component={LegendaPalavraAzul} width={1080} height={1920}
+    fps={60} durationInFrames={240} defaultProps={legendaPalavraAzulDemo}
+    calculateMetadata={({props})=>{validateLegendaPalavraAzul(props);const fps=props.fps??60;return {fps,durationInFrames:Math.max(1,Math.round(props.duration*fps))};}}/>
   <BibliotecaCompositions/>
 </>;

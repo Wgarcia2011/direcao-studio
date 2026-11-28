@@ -430,5 +430,13 @@
     "description": "Fala com legenda central e destaque violeta, alternada com inserts de interface em 3D (Three.js) em 9:16; direção aprovada; elementos avulsos pelo Remotion.",
     "prompt": "Use o template de docs/templates/interface-explicativa/README.md em {videos}. Troque apenas o tema: escreva textos de perfil, busca, pergunta, checklist e sobreposições a partir da fala deste vídeo, sem reutilizar textos ou tempos do exemplo. Corrija a transcrição contra o áudio e gere as legendas com scripts/interface_explicativa.py legendas. Meça o rosto para o enquadramento 9:16, escolha os destaques (1 por frase, no máximo) e mantenha cerca de 60% de fala e um evento visual a cada 2–4 s. Valide, rode resumo, prepare com --amostra e gere uma amostra de 15–25 s; importe no Concat, exporte com --sample e aguarde minha aprovação da versão atual antes da versão completa.",
     "check": false
+  },
+  {
+    "id": "legenda-cinetica-cta",
+    "category": "Animação",
+    "title": "Legenda Cinética Dourada + CTA de chat",
+    "description": "Anúncio 9:16 com 1–2 pessoas: câmera alternando, legenda empilhada com palavra-chave grande e brilho, inserts com flash, CTA de WhatsApp com logo 3D e música que sobe no final; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/legenda-cinetica-cta/README.md em {videos}. Transcreva palavra a palavra, corrija nomes e marcas (confirme a grafia comigo), escolha a palavra-chave de cada bloco e meça a posição dos rostos. Busque inserts nos perfis/vídeos de referência que eu indicar, gere o logo 3D a partir do PNG da marca, preencha o CTA de chat com o contato do cliente e monte a ideia antes de produzir. Use a música que eu indicar 12 dB abaixo da voz, subindo até o volume cheio no CTA. Gere amostra, monte no Concat, exporte com --sample e aguarde minha aprovação antes da entrega final.",
+    "check": false
   }
 ]

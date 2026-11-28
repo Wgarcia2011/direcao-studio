@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:JK;src:url('assets/fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:JKS;src:url('assets/fonts/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:JKS,sans-serif;color:#fff;
+  background:radial-gradient(circle at 50% 40%,#3a2910 0%,#140e07 50%,#050403 100%)}
+.lines{position:absolute;inset:-90px;background-image:repeating-linear-gradient(90deg,rgba(227,180,90,.07) 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,rgba(227,180,90,.05) 0 1px,transparent 1px 90px)}
+/* celular */
+#phone{position:absolute;left:110px;top:250px;width:860px;height:1420px;border-radius:70px;background:#efe6d6;overflow:hidden;
+  border:14px solid #1d1914;outline:3px solid #6b5a3c;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.header{position:absolute;left:0;right:0;top:0;height:170px;background:#14110d;display:flex;align-items:center;gap:24px;padding:34px 34px 20px;z-index:3}
+.header img{width:92px;height:95px}
+.name{font-family:JK;font-weight:800;font-size:38px;letter-spacing:-.5px;color:#fff}
+.online{font-size:27px;color:#7fd6a4;margin-top:4px}
+#pin{position:absolute;left:0;right:0;top:170px;height:100px;background:#fffaf0;border-bottom:2px solid #e2d6bf;z-index:2;
+  display:flex;align-items:center;gap:18px;padding:0 32px;font-size:31px;color:#2b241a}
+#pin b{font-family:JK;font-weight:800;color:#9c6a17}
+.chat{position:absolute;left:30px;right:30px;top:300px}
+.date{display:table;margin:0 auto 34px;background:#ddd2bd;border-radius:14px;padding:10px 22px;font-size:25px;color:#5b5040;letter-spacing:2px}
+.bubble{position:relative;max-width:700px;border-radius:28px;padding:28px 32px 46px;font-size:52px;line-height:1.18;color:#1c2320;box-shadow:0 3px 6px rgba(0,0,0,.08);margin-bottom:26px}
+.client{margin-left:auto;background:#d9fdd3;transform-origin:100% 100%}
+.shop{margin-right:auto;background:#fff;transform-origin:0% 100%}
+.meta{position:absolute;right:20px;bottom:10px;font-size:22px;color:#4f5c54}
+#typing{width:150px;height:84px;padding:0;display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border-radius:26px;margin-bottom:0;position:absolute;left:0;top:330px}
+.dot{width:18px;height:18px;border-radius:50%;background:#9aa39d}
+#dim{position:absolute;inset:0;background:rgba(10,8,5,.45);z-index:4;opacity:0}
+#menu{position:absolute;right:60px;top:690px;width:420px;background:#fff;border-radius:26px;z-index:5;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);transform-origin:100% 0}
+.item{padding:24px 34px;font-size:36px;color:#1c2320;border-bottom:1px solid #eee;display:flex;gap:18px;align-items:center}
+#fixar{position:relative}
+#hl{position:absolute;inset:0;background:rgba(242,193,78,.35);opacity:0}
+.input{position:absolute;left:30px;right:30px;bottom:30px;height:92px;border-radius:46px;background:#fff;color:#8a8f87;font-size:32px;padding:26px 36px}
+/* parede de texto */
+#wall{position:absolute;inset:0;opacity:0}
+.row{position:absolute;left:-200px;white-space:nowrap;font-family:JK;font-weight:800;font-size:132px;letter-spacing:-4px;line-height:1}
+.solid{color:#f2c14e;text-shadow:0 0 30px rgba(242,193,78,.45)}
+.outline{color:transparent;-webkit-text-stroke:3px rgba(242,193,78,.75)}
+#center{position:absolute;left:60px;right:60px;top:800px;text-align:center;background:#050403;padding:34px 20px 40px;border-radius:30px;border:3px solid #f2c14e;box-shadow:0 0 60px rgba(242,193,78,.4)}
+#center .s{font-family:JKS;font-size:52px;color:#fff}
+#center .k{font-family:JK;font-weight:800;font-size:110px;letter-spacing:-4px;color:#f2c14e;text-shadow:0 0 28px rgba(242,193,78,.6);line-height:1.05}
+/* botão */
+#btn{position:absolute;left:140px;width:800px;top:1180px;height:170px;border-radius:90px;background:linear-gradient(180deg,#f6cf6a,#d9a23c);
+  display:flex;align-items:center;justify-content:center;gap:26px;font-family:JK;font-weight:800;font-size:58px;color:#1a1206;letter-spacing:-1px;
+  box-shadow:0 20px 60px rgba(242,193,78,.45)}
+#btn svg{width:72px;height:72px}
+#ripple{position:absolute;left:540px;top:1265px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid #fff;opacity:0}
+#tap{position:absolute;left:600px;top:1300px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0}
+/* final */
+#end{position:absolute;left:0;right:0;top:0;bottom:0}
+.e1{position:absolute;left:0;right:0;top:1060px;text-align:center;font-family:JKS;font-size:60px;color:#fff}
+.e2{position:absolute;left:0;right:0;top:1130px;text-align:center;font-family:JK;font-weight:800;font-size:150px;letter-spacing:-5px;color:#f2c14e;text-shadow:0 0 34px rgba(242,193,78,.55)}
+.e3{position:absolute;left:0;right:0;top:1350px;text-align:center;font-family:JK;font-weight:800;font-size:92px;letter-spacing:-2px;color:#fff}
+.e4{position:absolute;left:0;right:0;top:1470px;text-align:center;font-family:JKS;font-size:52px;color:#e9dcc2}
+.e5{position:absolute;left:0;right:0;top:1580px;text-align:center;font-family:JKS;font-size:34px;letter-spacing:8px;color:#e3b45a}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-duration="9.5" data-fps="30">
+  <div id="lines" class="lines"></div>
+
+  <div id="phone">
+    <div class="header"><img src="assets/logo.png" alt=""><div><div class="name">{{CONTATO_NOME}}</div><div class="online">online</div></div></div>
+    <div id="pin"><span>📌</span><span><b>{{PIN_DESTAQUE}}</b> {{PIN_TEXTO}}</span></div>
+    <div class="chat">
+      <div id="date" class="date">HOJE</div>
+      <div id="m1" class="bubble client">{{MSG_CLIENTE}}<span class="meta">10:42 ✓✓</span></div>
+      <div id="typing" class="bubble"><div id="d1" class="dot"></div><div id="d2" class="dot"></div><div id="d3" class="dot"></div></div>
+      <div id="m2" class="bubble shop">{{MSG_LOJA}}<span class="meta">10:42</span></div>
+    </div>
+    <div class="input">Mensagem</div>
+    <div id="dim"></div>
+    <div id="menu" data-layout-allow-overlap>
+      <div id="fixar" class="item"><div id="hl"></div><span>📌</span><span>Fixar</span></div>
+      <div class="item">Copiar</div>
+      <div class="item">Responder</div>
+    </div>
+  </div>
+
+  <div id="wall">
+    <div id="r0" class="row outline" style="top:60px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r1" class="row solid" style="top:200px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r2" class="row outline" style="top:340px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r3" class="row solid" style="top:480px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r4" class="row outline" style="top:620px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r5" class="row outline" style="top:1180px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r6" class="row solid" style="top:1320px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r7" class="row outline" style="top:1460px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r8" class="row solid" style="top:1600px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="r9" class="row outline" style="top:1740px">{{PAREDE}} {{PAREDE}} {{PAREDE}} {{PAREDE}}</div>
+    <div id="center"><div class="s">{{CENTRO_PEQ}}</div><div class="k">{{CENTRO_CHAVE}}</div><div class="s">{{CENTRO_PEQ2}} <b style="font-family:JK;color:#f2c14e">{{CENTRO_MARCA}}</b></div></div>
+  </div>
+
+  <div id="btn"><svg viewBox="0 0 24 24" fill="#1a1206"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.3z"/></svg>{{BOTAO}}</div>
+  <div id="ripple"></div>
+  <div id="tap"></div>
+
+  <div id="end">
+    <div id="e1" class="e1">{{FIM_PEQ}}</div>
+    <div id="e2" class="e2">{{FIM_CHAVE}}</div>
+    <div id="e3" class="e3">{{TELEFONE}}</div>
+    <div id="e4" class="e4">{{HANDLE}}</div>
+    <div id="e5" class="e5">{{ASSINATURA}}</div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({paused: true});
+const pop = {y: 26, scale: .88, opacity: 0};
+const popTo = {y: 0, scale: 1, opacity: 1, duration: .32, ease: 'back.out(1.6)'};
+// estado inicial
+gsap.set(['#wall', '#btn', '#end > div', '#menu', '#typing', '#m1', '#m2', '#date'], {opacity: 0});
+gsap.set('#pin', {yPercent: -100, opacity: 0});
+tl.to('#lines', {y: 90, duration: 9.5, ease: 'none'}, 0);
+tl.fromTo('#phone', {y: 160, scale: .92, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: .55, ease: 'power3.out'}, 0);
+tl.to('#date', {opacity: 1, duration: .2}, .6);
+tl.fromTo('#m1', pop, popTo, .85);
+tl.fromTo('#typing', {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .2}, 1.65);
+['#d1', '#d2', '#d3'].forEach((d, i) => tl.fromTo(d, {y: 0}, {y: -12, duration: .18, yoyo: true, repeat: 3, ease: 'sine.inOut'}, 1.7 + i * .09));
+tl.to('#typing', {opacity: 0, scale: .7, duration: .15}, 2.5);
+tl.fromTo('#m2', pop, popTo, 2.6);
+// pressionar e fixar
+tl.to('#m1', {scale: .95, duration: .15, ease: 'power2.out'}, 3.45);
+tl.to('#m1', {scale: 1, duration: .2, ease: 'back.out(2)'}, 3.62);
+tl.to('#dim', {opacity: 1, duration: .2}, 3.6);
+tl.fromTo('#menu', {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .25, ease: 'back.out(1.8)'}, 3.62);
+tl.to('#hl', {opacity: 1, duration: .15}, 4.0);
+tl.to('#menu', {opacity: 0, scale: .9, duration: .18}, 4.3);
+tl.to('#dim', {opacity: 0, duration: .2}, 4.3);
+tl.to('#pin', {yPercent: 0, opacity: 1, duration: .4, ease: 'power3.out'}, 4.45);
+// parede "agende"
+tl.to('#phone', {scale: .9, opacity: 0, y: -60, duration: .35, ease: 'power2.in'}, 5.1);
+tl.to('#wall', {opacity: 1, duration: .2}, 5.2);
+for (let i = 0; i < 10; i++) {
+  const dir = i % 2 ? 1 : -1;
+  tl.fromTo('#r' + i, {x: dir * 260}, {x: -dir * 260, duration: 1.75, ease: 'none'}, 5.2);
+}
+tl.fromTo('#center', {scale: .6, opacity: 0}, {scale: 1, opacity: 1, duration: .35, ease: 'back.out(1.7)'}, 5.4);
+tl.to('#wall', {opacity: 0, duration: .2}, 6.8);
+// botão + toque
+tl.fromTo('#btn', {scale: .5, opacity: 0}, {scale: 1, opacity: 1, duration: .35, ease: 'back.out(1.8)'}, 6.9);
+tl.fromTo('#tap', {opacity: 0, x: 120, y: 160}, {opacity: 1, x: 0, y: 0, duration: .3, ease: 'power2.out'}, 7.05);
+tl.to('#btn', {scale: .93, duration: .1}, 7.38);
+tl.to('#tap', {scale: .8, duration: .1}, 7.38);
+tl.fromTo('#ripple', {opacity: .9, scale: 1}, {opacity: 0, scale: 14, duration: .55, ease: 'power2.out', immediateRender: false}, 7.4);
+tl.to('#btn', {scale: 1.04, duration: .15, ease: 'back.out(2)'}, 7.48);
+tl.to('#tap', {opacity: 0, duration: .2}, 7.55);
+tl.to('#btn', {y: 320, opacity: 0, duration: .35, ease: 'power2.in'}, 7.7);
+// cartão final (palheta 3D entra por cima, no Remotion)
+tl.fromTo('#e1', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .3}, 7.85);
+tl.fromTo('#e2', {opacity: 0, scale: 1.2}, {opacity: 1, scale: 1, duration: .4, ease: 'power3.out'}, 7.95);
+tl.fromTo('#e3', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .3}, 8.2);
+tl.fromTo('#e4', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .3}, 8.35);
+tl.fromTo('#e5', {opacity: 0}, {opacity: 1, duration: .3}, 8.5);
+window.__timelines = window.__timelines || {};
+window.__timelines['cta'] = tl;
+</script>
+</body>
+</html>

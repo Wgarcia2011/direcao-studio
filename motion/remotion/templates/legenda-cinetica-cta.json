@@ -1,0 +1,45 @@
+{
+ "_leia": "Exemplo SINTÉTICO do template Legenda Cinética Dourada + CTA (docs/templates/legenda-cinetica-cta/README.md). Troque mídias, textos e tempos pelos do vídeo real; não reutilize estes tempos.",
+ "slug": "legenda-cinetica-demo",
+ "pasta": "trabalho",
+ "video": "midia/base.mp4",
+ "transcricao": "midia/words.json",
+ "correcoes": {},
+ "blocos": [[0, 4, [3]], [5, 6, [6]], [7, 11, [9]]],
+ "fontes": {"chave": "C:/Windows/Fonts/PlusJakartaSans-ExtraBold.ttf", "pequena": "C:/Windows/Fonts/PlusJakartaSans-SemiBold.ttf"},
+ "logo": "midia/logo.png",
+ "logo3d": {"quadros": 90, "resolucao": 540},
+ "inserts": {"demo": {"fonte": "midia/insert.mp4", "inicio": 0.5, "dur": 2.6}},
+ "voz_lufs": -16.5,
+ "hf": {
+  "passagem": {
+   "a": {"fonte": "midia/insert.mp4", "inicio": 0.0},
+   "b": {"fonte": "midia/insert.mp4", "inicio": 1.0},
+   "campos": {"KICKER": "EMPRESA A → EMPRESA B", "NOME_A": "Empresa A", "NOME_B": "Empresa B"}
+  },
+  "cta": {
+   "campos": {
+    "CONTATO_NOME": "Empresa B Exemplo", "PIN_DESTAQUE": "Produto X", "PIN_TEXTO": "agora é na Empresa B",
+    "MSG_CLIENTE": "Quero agendar meu Produto X 🎸", "MSG_LOJA": "Agora é aqui na Empresa B! Bora agendar? 🤘",
+    "PAREDE": "AGENDE", "CENTRO_PEQ": "o seu", "CENTRO_CHAVE": "Produto X", "CENTRO_PEQ2": "agora é na", "CENTRO_MARCA": "Empresa B",
+    "BOTAO": "Agendar pelo WhatsApp", "FIM_PEQ": "Agende seu", "FIM_CHAVE": "Produto X",
+    "TELEFONE": "(00) 00000-0000", "HANDLE": "@exemplo", "ASSINATURA": "DEMONSTRAÇÃO SINTÉTICA"
+   }
+  }
+ },
+ "musica_exemplo": {"arquivo": "C:/caminho/musica.mp3", "inicio": 0, "relativo_db": -12, "cta_em": 7.6, "cta_lufs": -11, "subida_s": 3},
+ "remotion": {
+  "duration": 17.1,
+  "people": {"a": {"x": 0.3, "y": 0.2}, "b": {"x": 0.72, "y": 0.18}, "both": {"x": 0.5, "y": 0.22}},
+  "shots": [{"t": 0, "on": "both", "s": 1.02}, {"t": 1.2, "on": "a"}, {"t": 2.4, "on": "b"}],
+  "hook": {"small": "Exemplo de", "key": "gancho", "until": 1.5},
+  "tags": [{"a": 1.25, "b": 2.35, "name": "PESSOA A", "firm": "Empresa A", "side": "l"}],
+  "inserts": [{"src": "ins/demo.mp4", "a": 1.6, "b": 2.4, "skip": 0.2}],
+  "cards": [{"a": 2.6, "b": 3.0, "text": "oficialmente"}],
+  "strikes": [],
+  "stamps": [],
+  "cutaways": [{"src": "ins/hf-passagem.mp4", "a": 3.0, "b": 7.6}, {"src": "ins/hf-cta.mp4", "a": 7.6, "b": 17.1}],
+  "hideCaptions": [[2.6, 3.0], [7.6, 999]],
+  "picks": [{"at": 15.15, "size": 880, "x": 540, "y": 560}]
+ }
+}

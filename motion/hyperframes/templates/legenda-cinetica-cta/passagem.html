@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:JK;src:url('assets/fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:JKS;src:url('assets/fonts/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(circle at 50% 36%,#3b2a10 0%,#140e07 46%,#050403 100%);font-family:JKS,sans-serif;color:#fff}
+.lines{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(227,180,90,.07) 0 1px,transparent 1px 90px)}
+.kicker{position:absolute;left:0;right:0;top:120px;text-align:center;font-family:JKS;font-weight:600;font-size:40px;letter-spacing:10px;color:#e3b45a}
+.ring{position:absolute;width:420px;height:420px;border-radius:50%;overflow:hidden;border:6px solid #e3b45a;
+  box-shadow:0 0 0 10px rgba(227,180,90,.12),0 30px 80px rgba(0,0,0,.6)}
+.ring video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ringA{left:60px;top:430px}
+#ringB{left:600px;top:430px}
+.gray{position:absolute;inset:0;background:#808080;mix-blend-mode:saturation;opacity:0}
+.dim{position:absolute;inset:0;background:#000;opacity:0}
+.label{position:absolute;top:880px;width:420px;text-align:center;font-family:JK;font-weight:800;font-size:64px;letter-spacing:-2px}
+#labA{left:60px;color:#f4ede0}
+#labB{left:600px;color:#f2c14e;text-shadow:0 0 22px rgba(242,193,78,.6)}
+#arc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#token{position:absolute;left:0;top:0;width:120px;height:124px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="passagem" data-width="1080" data-height="1920" data-duration="4.6" data-fps="30">
+  <div class="lines"></div>
+  <div id="kick" class="kicker">{{KICKER}}</div>
+  <div id="ringA" class="ring">
+    <video id="vidA" class="clip" data-start="0" data-duration="4.6" data-track-index="1" muted playsinline src="assets/a.mp4"></video>
+    <div id="grayA" class="gray"></div><div id="dimA" class="dim"></div>
+  </div>
+  <div id="ringB" class="ring">
+    <video id="vidB" class="clip" data-start="0" data-duration="4.6" data-track-index="2" muted playsinline src="assets/b.mp4"></video>
+  </div>
+  <div id="labA" class="label">{{NOME_A}}</div>
+  <div id="labB" class="label">{{NOME_B}}</div>
+  <svg id="arc" viewBox="0 0 1080 1920">
+    <defs><mask id="reveal"><path id="arcMask" d="M270 420 Q540 120 810 420" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="700" stroke-dashoffset="700"/></mask></defs>
+    <path d="M270 420 Q540 120 810 420" fill="none" stroke="#e3b45a" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" mask="url(#reveal)"/>
+  </svg>
+  <img id="token" src="assets/logo.png" alt="">
+</div>
+<script>
+const tl = gsap.timeline({paused: true});
+const P0 = [270, 420], C = [540, 120], P1 = [810, 420];
+const tok = {p: 0};
+function place() {
+  const p = tok.p, q = 1 - p;
+  const x = q * q * P0[0] + 2 * q * p * C[0] + p * p * P1[0];
+  const y = q * q * P0[1] + 2 * q * p * C[1] + p * p * P1[1];
+  gsap.set('#token', {x: x - 60, y: y - 62, rotation: -25 + p * 50});
+}
+place();
+tl.fromTo('#kick', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: .4, ease: 'power3.out'}, .05);
+tl.fromTo('#ringA', {scale: .5, opacity: 0}, {scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.4)'}, .1);
+tl.fromTo('#ringB', {scale: .5, opacity: 0}, {scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.4)'}, .3);
+tl.fromTo('#labA', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .35}, .35);
+tl.fromTo('#labB', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .35}, .55);
+tl.fromTo('#token', {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)'}, .75);
+tl.to('#arcMask', {attr: {'stroke-dashoffset': 0}, duration: 1.7, ease: 'power2.inOut'}, .9);
+tl.to(tok, {p: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: place}, .9);
+tl.to('#token', {scale: 1.35, duration: .25, ease: 'power2.out'}, 2.6);
+tl.to('#token', {scale: 0, opacity: 0, duration: .25, ease: 'power2.in'}, 2.85);
+tl.to('#grayA', {opacity: 1, duration: .6}, 2.6);
+tl.to('#dimA', {opacity: .45, duration: .6}, 2.6);
+tl.to('#ringA', {scale: .86, duration: .7, ease: 'power2.out'}, 2.6);
+tl.to('#ringB', {scale: 1.14, duration: .6, ease: 'back.out(1.6)', boxShadow: '0 0 0 16px rgba(227,180,90,.25),0 0 90px rgba(242,193,78,.55)'}, 2.75);
+tl.to('#labB', {scale: 1.15, duration: .4, ease: 'back.out(2)'}, 2.8);
+tl.to('#root', {opacity: 1, duration: 4.6 - 2.8 - .4}, 3.2);
+window.__timelines = window.__timelines || {};
+window.__timelines['passagem'] = tl;
+</script>
+</body>
+</html>
