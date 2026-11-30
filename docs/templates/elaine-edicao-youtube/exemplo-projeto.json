@@ -1,0 +1,25 @@
+{
+ "video": "C:/Users/SEU_USUARIO/Videos/minha-aula.mp4",
+ "saida": "C:/Users/SEU_USUARIO/Videos/output/minha-aula",
+ "nome_final": "minha-aula - editado",
+ "sons": "C:/Users/SEU_USUARIO/Videos/sons",
+ "vocabulario": "Nome do Professor, Nome da Marca, siglas e termos técnicos do assunto.",
+ "lower_third_base": "motion/remotion/templates/lower-third-basico.json",
+ "lower_third": {"nome": "Nome do Apresentador", "linha2": "@perfil", "linha3": "Nome da marca", "x": 72, "largura": 820},
+ "lower_thirds": [
+  {"id": "LT1", "inicio": 3.0, "fim": 9.0, "motivo": "primeira aparição falando"},
+  {"id": "LT2", "inicio": 600.0, "fim": 606.0, "motivo": "reaparição no meio"}
+ ],
+ "legendas": [
+  {"id": "L01", "lado": "dir", "linhas": [["DO EDITAL À PROVA", "n", "prazo", 41.2], ["90 A 110 DIAS", "k", "90", 42.0]],
+   "fim": ["dias", 43.5], "hit": true, "motivo": "número/prazo"},
+  {"id": "L02", "lado": "esq", "linhas": [["NÃO ESPERE O EDITAL", "n", "esperar", 75.0], ["ESTUDE ANTES", "k", "estudar", 77.1]],
+   "fim": ["antes", 77.8], "hit": false, "motivo": "conclusão/alerta"}
+ ],
+ "capitulos": [
+  [0, "Abertura", null],
+  [58.0, "Primeiro tópico", "boundary"],
+  [300.0, "Segundo tópico", "scene"]
+ ],
+ "ajustes": {"pausa_min": 0.40, "zoom_camera": 1.15, "zoom_slide": 1.65, "cq_final": 18}
+}

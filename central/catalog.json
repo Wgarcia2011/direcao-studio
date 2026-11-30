@@ -438,5 +438,13 @@
     "description": "Anúncio 9:16 com 1–2 pessoas: câmera alternando, legenda empilhada com palavra-chave grande e brilho, inserts com flash, CTA de WhatsApp com logo 3D e música que sobe no final; aprovado em entrega real.",
     "prompt": "Use o template de docs/templates/legenda-cinetica-cta/README.md em {videos}. Transcreva palavra a palavra, corrija nomes e marcas (confirme a grafia comigo), escolha a palavra-chave de cada bloco e meça a posição dos rostos. Busque inserts nos perfis/vídeos de referência que eu indicar, gere o logo 3D a partir do PNG da marca, preencha o CTA de chat com o contato do cliente e monte a ideia antes de produzir. Use a música que eu indicar 12 dB abaixo da voz, subindo até o volume cheio no CTA. Gere amostra, monte no Concat, exporte com --sample e aguarde minha aprovação antes da entrega final.",
     "check": false
+  },
+  {
+    "id": "elaine-edicao-youtube",
+    "category": "Editar",
+    "title": "ELAINE EDIÇÃO YOUTUBE",
+    "description": "Vídeo longo 16:9 com câmera e slides: jump cuts nas pausas, legendas em máquina de escrever com palavra-chave verde só na câmera, zoom de 115% nas ênfases, zoom que segue o mouse e os riscos nos slides, lower third, transições nas trocas de tópico, SFX, −14 LUFS e capítulos; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/elaine-edicao-youtube/README.md em {videos}. Crie o projeto.json a partir do exemplo, rode a análise (transcrição palavra a palavra, câmera x slide, mouse nos slides), revise nomes e siglas, escolha as legendas de 2 a 6 palavras com a palavra-chave em linha própria só nos trechos de câmera, defina lower thirds e capítulos e gere a EDL (edl.md) com frames de checkpoint. Aguarde minha aprovação da EDL e dos frames antes do render final.",
+    "check": false
   }
 ]
