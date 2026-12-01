@@ -6,7 +6,7 @@ export const telejornalMetadata=async({props}:{props:TeleProps})=>{
  if(!props.timeline?.length){
   if(!props.configFile)throw new Error('Telejornal DARK: forneça props geradas pelo adaptador.');
   const response=await fetch(staticFile(props.configFile));
-  if(!response.ok)throw new Error('Telejornal DARK: configuração preparada ausente; execute scripts/preparar-diorama-telejornal.py.');
+  if(!response.ok)throw new Error('Telejornal DARK: configuração preparada ausente; execute scripts/preparar_diorama_telejornal.py.');
   resolved=await response.json();
  }
  for(const field of ['design','broadcast','assets','timeline','outro','audio'] as const){if(!resolved[field])throw new Error('Telejornal DARK: falta '+field);}
