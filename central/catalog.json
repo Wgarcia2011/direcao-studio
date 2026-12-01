@@ -446,5 +446,13 @@
     "description": "Vídeo longo 16:9 com câmera e slides: jump cuts nas pausas, legendas em máquina de escrever com palavra-chave verde só na câmera, zoom de 115% nas ênfases, zoom que segue o mouse e os riscos nos slides, lower third, transições nas trocas de tópico, SFX, −14 LUFS e capítulos; aprovado em entrega real.",
     "prompt": "Use o template de docs/templates/elaine-edicao-youtube/README.md em {videos}. Crie o projeto.json a partir do exemplo, rode a análise (transcrição palavra a palavra, câmera x slide, mouse nos slides), revise nomes e siglas, escolha as legendas de 2 a 6 palavras com a palavra-chave em linha própria só nos trechos de câmera, defina lower thirds e capítulos e gere a EDL (edl.md) com frames de checkpoint. Aguarde minha aprovação da EDL e dos frames antes do render final.",
     "check": false
+  },
+  {
+    "id": "card-titulo-esquadrao",
+    "category": "Animação",
+    "title": "CARD TÍTULO ESQUADRÃO",
+    "description": "Abertura de Shorts 9:16 já legendados: logo EE e título verde no topo, vídeo 16:9 no meio com fundo desfocado e legenda azul por 6 s, depois volta ao vertical em tela cheia; aprovado em entrega real de 30 Shorts.",
+    "prompt": "Use o template de docs/templates/card-titulo-esquadrao/README.md em {videos}. Encontre para cada corte o horizontal 16:9, o vertical legendado e a legenda (props ou transcrição), proponha um título de 1–2 linhas por corte que não mude o sentido da fala e aguarde minha aprovação dos títulos. Monte o projeto.json, rode validar e gere a amostra de um corte; só rode o lote depois que eu aprovar a amostra. No fim, rode verificar e me mostre as folhas de quadros.",
+    "check": false
   }
 ]

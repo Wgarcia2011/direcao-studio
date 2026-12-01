@@ -1,0 +1,20 @@
+{
+  "card_segundos": 6,
+  "transicao": 0.45,
+  "logo": "motion-assets/marca/logo-esq-branco.png",
+  "cortes": [
+    {
+      "id": "C01",
+      "horizontal": "Cortes/Corte 01 - exemplo.mp4",
+      "vertical": "Shorts/Legendados/Corte 01 - exemplo.mp4",
+      "legenda": "legendas/Corte 01 - exemplo.json",
+      "titulo": "ZERO VAGAS NO EDITAL?\nO TRT CHAMOU 529"
+    },
+    {
+      "id": "C02",
+      "horizontal": "Cortes/Corte 02 - exemplo.mp4",
+      "vertical": "Shorts/Legendados/Corte 02 - exemplo.mp4",
+      "titulo": "VOCÊ NÃO PRECISA ESTUDAR\n10H POR DIA"
+    }
+  ]
+}
