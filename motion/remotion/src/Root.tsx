@@ -9,6 +9,7 @@ import {CardsCadernoBlender,cardsCadernoBlenderDemo,validateCardsCadernoBlender}
 import {InterfaceElementos3D,interfaceElementos3DDemo,validateInterfaceElementos3D} from './InterfaceElementos3D';
 import {LegendaCinetica,legendaCineticaDemo,validateLegendaCinetica} from './LegendaCinetica';
 import {LegendaPalavraAzul,legendaPalavraAzulDemo,validateLegendaPalavraAzul} from './LegendaPalavraAzul';
+import {LegendaElaineYoutube,legendaElaineYoutubeDemo,validateLegendaElaineYoutube,LEY_FPS,LEY_W,LEY_H} from './LegendaElaineYoutube';
 import {CardTituloTopo,cardTituloTopoDemo,validateCardTituloTopo} from './CardTituloTopo';
 
 export const Root: React.FC = () => <>
@@ -36,6 +37,9 @@ export const Root: React.FC = () => <>
   <Composition id="LegendaPalavraAzul" component={LegendaPalavraAzul} width={1080} height={1920}
     fps={60} durationInFrames={240} defaultProps={legendaPalavraAzulDemo}
     calculateMetadata={({props})=>{validateLegendaPalavraAzul(props);const fps=props.fps??60;return {fps,durationInFrames:Math.max(1,Math.round(props.duration*fps))};}}/>
+  <Composition id="LegendaElaineYoutube" component={LegendaElaineYoutube} width={LEY_W} height={LEY_H}
+    fps={LEY_FPS} durationInFrames={105} defaultProps={legendaElaineYoutubeDemo}
+    calculateMetadata={({props})=>{validateLegendaElaineYoutube(props);return {durationInFrames:Math.max(1,Math.ceil(props.dur*LEY_FPS))};}}/>
   <Composition id="CardTituloTopo" component={CardTituloTopo} width={1080} height={1920}
     fps={60000/1001} durationInFrames={387} defaultProps={cardTituloTopoDemo}
     calculateMetadata={({props})=>{validateCardTituloTopo(props);const fps=props.fps??60000/1001;return {fps,durationInFrames:Math.max(1,Math.round(props.duration*fps))};}}/>
