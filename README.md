@@ -6,7 +6,7 @@ O editor web Python/Remotion anterior foi retirado desta versão. Seu código
 continua no histórico Git até o commit `4d1f292`.
 
 A [central de ideias](docs/CENTRAL.md) abre com **Abrir-Central.cmd**:
-55 pedidos, busca, pré-montagem por blocos e templates salvos. Escolha
+56 pedidos, busca, pré-montagem por blocos e templates salvos. Escolha
 **Blender, Remotion, HyperFrames ou combine conforme a cena**; os clipes resultantes
 entram na montagem do Concat. Instalação opcional: `PREPARAR-MOTION.ps1 -Engine Ambos`.
 Templates de vídeo: [índice](docs/templates/README.md) com lower third, short editorial 9:16 e a biblioteca de 20 templates de motion. Escreva "Listar Templates" no chat para ver todos.

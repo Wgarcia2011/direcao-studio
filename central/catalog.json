@@ -438,5 +438,13 @@
     "description": "Anúncio 9:16 com 1–2 pessoas: câmera alternando, legenda empilhada com palavra-chave grande e brilho, inserts com flash, CTA de WhatsApp com logo 3D e música que sobe no final; aprovado em entrega real.",
     "prompt": "Use o template de docs/templates/legenda-cinetica-cta/README.md em {videos}. Transcreva palavra a palavra, corrija nomes e marcas (confirme a grafia comigo), escolha a palavra-chave de cada bloco e meça a posição dos rostos. Busque inserts nos perfis/vídeos de referência que eu indicar, gere o logo 3D a partir do PNG da marca, preencha o CTA de chat com o contato do cliente e monte a ideia antes de produzir. Use a música que eu indicar 12 dB abaixo da voz, subindo até o volume cheio no CTA. Gere amostra, monte no Concat, exporte com --sample e aguarde minha aprovação antes da entrega final.",
     "check": false
+  },
+  {
+    "id": "card-titulo-esquadrao",
+    "category": "Animação",
+    "title": "CARD TÍTULO ESQUADRÃO",
+    "description": "Abertura de Shorts 9:16 já legendados: logo EE e título verde no topo, vídeo 16:9 no meio com fundo desfocado e legenda azul por 6 s, depois volta ao vertical em tela cheia; aprovado em entrega real de 30 Shorts.",
+    "prompt": "Use o template de docs/templates/card-titulo-esquadrao/README.md em {videos}. Encontre para cada corte o horizontal 16:9, o vertical legendado e a legenda (props ou transcrição), proponha um título de 1–2 linhas por corte que não mude o sentido da fala e aguarde minha aprovação dos títulos. Monte o projeto.json, rode validar e gere a amostra de um corte; só rode o lote depois que eu aprovar a amostra. No fim, rode verificar e me mostre as folhas de quadros.",
+    "check": false
   }
 ]
