@@ -47,6 +47,8 @@ editor/src/crates/concat-media/fixtures/*.ts
 /central/motion-player.js
 
 # Assets/configuracoes pessoais usados nos templates de motion.
+# A pasta public inteira e local: quadros, audios e rostos dos renders (bloquinhos, clipadores...) nunca vao ao Git.
+/motion/remotion/public/
 /motion/remotion/public/local/
 /motion/remotion/templates/*.local.json
 
