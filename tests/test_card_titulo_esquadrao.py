@@ -16,7 +16,7 @@ NTSC60 = Fraction(60000, 1001)
 class CardTituloEsquadraoTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.base = Path(self.tmp.name)
+        self.base = Path(self.tmp.name).resolve()  # runner do GitHub usa TEMP curto (RUNNER~1); card.py resolve os caminhos
         proj = self.base / 'projeto.json'
         proj.write_text(EXEMPLO.read_text(encoding='utf-8'), encoding='utf-8')
         self.cfg = card.carregar_projeto(proj)
