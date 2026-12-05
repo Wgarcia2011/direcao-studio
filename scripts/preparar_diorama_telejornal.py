@@ -1,6 +1,6 @@
 """Adaptador próprio do Telejornal DARK. Timeline em segundos de SAÍDA.
 
-Uso: python scripts/preparar-diorama-telejornal.py CONFIG.json [--validate-only]
+Uso: python scripts/preparar_diorama_telejornal.py CONFIG.json [--validate-only]
 Não publica nem chama o preparador legado. Assets e props ficam em public/projects/SLUG.
 """
 import argparse, json, math, re, shutil, subprocess
