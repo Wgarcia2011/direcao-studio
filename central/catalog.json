@@ -454,5 +454,21 @@
     "description": "Abertura de Shorts 9:16 já legendados: logo EE e título verde no topo, vídeo 16:9 no meio com fundo desfocado e legenda azul por 6 s, depois volta ao vertical em tela cheia; aprovado em entrega real de 30 Shorts.",
     "prompt": "Use o template de docs/templates/card-titulo-esquadrao/README.md em {videos}. Encontre para cada corte o horizontal 16:9, o vertical legendado e a legenda (props ou transcrição), proponha um título de 1–2 linhas por corte que não mude o sentido da fala e aguarde minha aprovação dos títulos. Monte o projeto.json, rode validar e gere a amostra de um corte; só rode o lote depois que eu aprovar a amostra. No fim, rode verificar e me mostre as folhas de quadros.",
     "check": false
+  },
+  {
+    "id": "cartoon-25d-articulado",
+    "category": "Animação",
+    "title": "CARTOON 2,5D ARTICULADO",
+    "description": "Desenho animado vertical narrado: cenários Kie em palco 2,5D no Blender, bonecos em peças articuladas com caminhada procedural, overlays no Remotion; aprovado em duas amostras reais.",
+    "prompt": "Use o template de docs/templates/cartoon-25d-articulado/README.md com o roteiro {videos}. Proponha a lista de planos encaixada na narração e a lista de imagens Kie e aguarde minha aprovação antes de gerar. Desenhe os bonecos e me mostre a folha de peças; depois monte a cena, confira quadros soltos e gere a amostra com h264_nvenc. Nada de exportar ou publicar sem eu aprovar a amostra.",
+    "check": false
+  },
+  {
+    "id": "cidade-cartoon",
+    "category": "Animação",
+    "title": "CIDADE CARTOON",
+    "description": "Mescla 9:16: cenário 3D low-poly do CIDADE DE BLOQUINHOS com personagens 2D articulados do CARTOON 2,5D, placas-rótulo na palavra, chicote entre ideias e legenda dourada; sem Kie; aprovado em entrega real (Corte 11, 05/12/2026).",
+    "prompt": "Use o template de docs/templates/cidade-cartoon/README.md em {videos}. Proponha a fala/roteiro e o plano de palco (um cenário por ideia) e aguarde minha aprovação. Desenhe o personagem e me mostre a folha de peças; monte a cena, me mostre a folha de 20 quadros e só então renderize tudo e gere a amostra com h264_nvenc. Nada de exportar ou publicar sem eu aprovar a amostra.",
+    "check": false
   }
 ]
