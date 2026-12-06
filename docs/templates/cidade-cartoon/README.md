@@ -50,3 +50,10 @@ Estado: **aprovado numa entrega real em 05/12/2026** — Corte 11 do Concurso de
 - Placas ≥ 0,55 m de altura para leitura no palco de 1080×910; texto curto em caixa alta.
 - Sala de prova/multidão: sem parede de fundo, senão as fileiras somem.
 - Objeto 3D preso ao boneco (livro, asas): filho de `pulsoD`/`T`, troca seca com `seco`.
+
+## Variante vertical sem professor (05/12/2026)
+
+Composição Remotion `CidadeCartoonVertical` (`motion/remotion/src/bloquinhos/CidadeCartoonVertical.tsx`): palco 3D em
+tela cheia 1080×1920, cartão de referência bíblica no canto superior esquerdo, legenda palavra a palavra, cartão de
+versículo no fecho e `respiro` (push-in por plano a partir de `cortes`, contra congelamento). Primeiro uso aprovado:
+`projetos/ore-noe-arca` (Noé e a arca, Ore por ele, 2:06 com intro e CTA). Render: `--concurrency=4 --timeout=180000`.

@@ -1,0 +1,174 @@
+{
+ "_sobre": "Exemplo sintético (texto fictício) do template ANTES × AGORA NEON. Trechos em segundos da fonte; âncoras são palavras da fala ('palavra#2' = 2ª vez dentro da cena). Troque tudo pelos dados do seu vídeo.",
+ "fonte": "fonte.mp4",
+ "offset_fonte": 0,
+ "palavras": "palavras.json",
+ "sfx": "",
+ "trechos": [
+  [
+   0.0,
+   4.0,
+   "camera"
+  ],
+  [
+   5.4,
+   6.6,
+   "motion"
+  ],
+  [
+   8.0,
+   13.2,
+   "motion"
+  ],
+  [
+   14.6,
+   23.0,
+   "motion"
+  ],
+  [
+   24.4,
+   31.2,
+   "motion"
+  ],
+  [
+   32.6,
+   35.0,
+   "camera"
+  ]
+ ],
+ "abertura": {
+  "kicker": "ROTINA DE ESTUDO",
+  "linha1": "ANTES × AGORA",
+  "linha2": "O QUE MUDOU",
+  "destaques": [
+   "×",
+   "MUDOU"
+  ],
+  "linha1_em": "mostrar",
+  "linha2_em": "mudou"
+ },
+ "contador": {
+  "texto": "MUDANÇAS",
+  "em": "mudanças"
+ },
+ "blocos": [
+  {
+   "tipo": "lista",
+   "titulo": "O QUE EU ESTUDO",
+   "inicio": "antes",
+   "rotulo": "MÉTODOS",
+   "curva_em": "agora",
+   "antes": {
+    "titulo": "ANTES",
+    "itens": [
+     [
+      "Teoria",
+      "teoria"
+     ],
+     [
+      "Resumo",
+      "resumo"
+     ]
+    ]
+   },
+   "agora": {
+    "titulo": "AGORA",
+    "em": "agora",
+    "novos": [
+     [
+      "Questões",
+      "questões"
+     ],
+     [
+      "Revisão",
+      "revisão"
+     ],
+     [
+      "Simulados",
+      "simulados"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "numeros",
+   "titulo": "TEMPO POR DIA",
+   "inicio": "eram",
+   "era_antes": "ANTES",
+   "era_agora": "AGORA",
+   "troca_em": "agora",
+   "cartoes": [
+    {
+     "rotulo": "HORAS",
+     "antes": "2h",
+     "agora": "4h",
+     "em": "eram",
+     "valor_em": "duas",
+     "muda_em": "quatro"
+    }
+   ],
+   "selo": {
+    "texto": "TODO DIA",
+    "em": "todo"
+   },
+   "balanca": {
+    "mais": "PRÁTICA",
+    "menos": "TEORIA",
+    "em": "prática",
+    "pende_em": "vale"
+   }
+  },
+  {
+   "tipo": "divide",
+   "titulo": "MATERIAL",
+   "inicio": "o material",
+   "divide_em": "divide",
+   "frase": "AGORA SÃO DOIS",
+   "antes": {
+    "rotulo": "ANTES",
+    "titulo": "APOSTILA",
+    "pilula": "PARA TODOS",
+    "pilula_em": "um"
+   },
+   "esquerda": {
+    "tag": "INICIANTE",
+    "titulo": "VÍDEO",
+    "em": "vídeo",
+    "itens": [
+     [
+      "QUEM COMEÇA",
+      "começa"
+     ]
+    ]
+   },
+   "direita": {
+    "tag": "RESTANTE",
+    "titulo": "PDF",
+    "em": "pdf",
+    "itens": [
+     [
+      "DEMAIS",
+      "demais"
+     ]
+    ]
+   }
+  }
+ ],
+ "fecho": {
+  "chip": "NO FIM",
+  "chip_em": "fim",
+  "punch_em": "sempre#2"
+ },
+ "legenda": {
+  "trocas": [
+   [
+    "simulado",
+    "simulados"
+   ]
+  ],
+  "enfase": [
+   "quatro horas",
+   "sempre questões"
+  ]
+ }
+}
