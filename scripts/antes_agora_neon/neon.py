@@ -274,7 +274,7 @@ def cena_abertura(ab, A, dur):
     #ab-scrim {{ position:absolute; left:0; right:0; top:760px; height:1160px;
       background:linear-gradient(0deg, rgba(3,5,3,.95) 0%, rgba(3,5,3,.8) 55%, rgba(3,5,3,0) 100%); }}
     #ab-kick {{ position:absolute; left:0; right:0; top:900px; font-family:Inter; font-weight:900; font-size:30px; letter-spacing:.22em; color:{VERDE}; }}
-    #ab-l1 {{ position:absolute; left:0; right:0; top:950px; font-family:"Archivo Black"; font-size:{120 if len(ab.get('linha1', '')) <= 14 else 92}px; line-height:1; }}
+    #ab-l1 {{ position:absolute; left:0; right:0; top:950px; font-family:"Archivo Black"; font-size:{120 if len(ab.get('linha1', '')) <= 10 else 92}px; line-height:1; }}
     #ab-l2 {{ position:absolute; left:0; right:0; top:1090px; font-family:"Archivo Black"; font-size:{66 if len(ab.get('linha2', '')) <= 22 else 54}px; line-height:1; }}
     #root .v {{ color:{VERDE}; text-shadow:{GLOW_V}; display:inline-block; }}
 """
@@ -418,10 +418,16 @@ def cena_numeros(cid, n, total, b, A, ini, fim):
 """
     partes = [topo(n, total, b["titulo"], p),
               f'<div id="{p}-era"><span id="{p}-e1">{_esc(b.get("era_antes", "ANTES"))}</span><span id="{p}-e2">{_esc(b.get("era_agora", "AGORA"))}</span></div>']
+    def fs(v):  # valores longos ("3.030") encolhem; com espaço ("QUASE TODAS") quebram em 2 linhas
+        v = str(v)
+        duas = " " in v and len(v) > 6
+        n = max(len(x) for x in v.split()) if duas else len(v)
+        px = min(80 if duas else 150, int(330 / (0.72 * max(1, n))))
+        return f' style="font-size:{px}px{"; line-height:1.02" if duas else ""}"'
     for k, c in enumerate(cards):
-        novo = f'<div class="big vnovo" id="{p}-v{k}n">{_esc(c["agora"])}</div>' if c.get("agora") and c["agora"] != c["antes"] else ""
+        novo = f'<div class="big vnovo" id="{p}-v{k}n"{fs(c["agora"])}>{_esc(c["agora"])}</div>' if c.get("agora") and c["agora"] != c["antes"] else ""
         partes.append(f'<div class="glass nc" id="{p}-c{k}" style="left:{xs[k]}px"><div class="grid"></div><div class="rf" id="{p}-rf{k}"></div>'
-                      f'<div class="cin lab">{_esc(c["rotulo"])}</div><div class="vals"><div class="big" id="{p}-v{k}">{_esc(c["antes"])}</div>{novo}</div></div>')
+                      f'<div class="cin lab">{_esc(c["rotulo"])}</div><div class="vals"><div class="big" id="{p}-v{k}"{fs(c["antes"])}>{_esc(c["antes"])}</div>{novo}</div></div>')
     selo, bal = b.get("selo"), b.get("balanca")
     if selo:
         partes.append(f'<div id="{p}-selo"><span class="pillv">{_esc(selo["texto"])}</span></div>')
