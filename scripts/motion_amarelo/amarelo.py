@@ -20,6 +20,22 @@ AMARELO, PRETO, TINTA = "#FFD60A", "#0c0c0c", "#111111"
 TIPOS = ("camera", "amarelo", "preto")
 LEGENDA_TOP = 1560
 CAMERA_TEXTO_TOP = 1060   # primeira linha nas cenas de câmera (abaixo do queixo)
+# Modo faixa (camera.layout = "faixa"): para fonte horizontal ou de baixa resolução, a aula aparece
+# inteira numa faixa de 1080 px de largura no alto, sem ampliar, e o texto fica abaixo dela.
+FAIXA_TOP = 300
+
+
+def _faixa(props):
+    """(top, altura) da faixa da aula, ou None no modo tela cheia."""
+    cam = props.get("camera", {})
+    if cam.get("layout") != "faixa":
+        return None
+    return FAIXA_TOP, round(LARGURA / float(cam.get("aspecto", 16 / 9)), 1)
+
+
+def _texto_camera_top(props):
+    f = _faixa(props)
+    return _r(f[0] + f[1] + 44) if f else CAMERA_TEXTO_TOP
 TEXTO_CENTRO = 880        # centro do bloco nas cenas de texto
 LARGURA_UTIL = 960
 
@@ -33,13 +49,14 @@ def _esc(s):
 
 
 def _partes(texto):
-    """'COM A [FCC]' -> [('COM', False), ('A', False), ('FCC', True)] (palavras; caixa=True dentro de [])."""
+    """'COM A [FCC]' -> [('COM', False), ('A', False), ('FCC', True)] (palavras; caixa=True dentro de []).
+    Pontuação colada depois da caixa ('[BATEU]?') entra na própria caixa."""
     out = []
-    for m in re.finditer(r"\[([^\]]+)\]|(\S+)", texto):
+    for m in re.finditer(r"\[([^\]]+)\]([^\s\[]*)|(\S+)", texto):
         if m.group(1):
-            out.append((m.group(1), True))
+            out.append((m.group(1) + m.group(2), True))
         else:
-            out.append((m.group(2), False))
+            out.append((m.group(3), False))
     return out
 
 
@@ -123,6 +140,9 @@ def cena(props, n, c):
         css.append(f"#fundo {{ background: radial-gradient(circle at 15% 10%, rgba(255,214,10,.16) 0, rgba(255,214,10,0) 30%),"
                    f" radial-gradient(circle at 90% 60%, rgba(255,214,10,.07) 0, rgba(255,214,10,0) 30%),"
                    f" radial-gradient(ellipse 80% 70% at 50% 45%, #1a1a1a 0%, {PRETO} 70%, #000 100%); }}")
+    elif _faixa(props):
+        html.append('<div id="fundo" class="cheio"></div>')
+        css.append("#fundo { background: transparent; }")
     else:
         html.append('<div id="fundo" class="cheio"></div>')
         css.append("#fundo { background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 58%,"
@@ -155,7 +175,7 @@ def cena(props, n, c):
         html.append(f'<div class="ln gg" id="s{n}l{j}" style="font-size:{fs}px">{" ".join(partes)}</div>')
         itens.append((f"s{n}l{j}", fs * 1.02 + 6, float(ln["em"]), "ln", len(_partes(ln["texto"]))))
     total = sum(h for _, h, *_ in itens)
-    topo = CAMERA_TEXTO_TOP if cam else TEXTO_CENTRO - total / 2
+    topo = _texto_camera_top(props) if cam else TEXTO_CENTRO - total / 2
     y = topo
     for iid, h, *_ in itens:
         css.append(f"#{iid} {{ top:{_r(y)}px; }}")
@@ -188,7 +208,7 @@ def cena(props, n, c):
     if c.get("nota"):
         nt = c["nota"]
         extras.append(f'<div class="nota" id="s{n}nota">{_esc(nt["texto"])}</div>')
-        css.append(f"#s{n}nota {{ top:{_r(y + 24)}px; color:{'#3a3000' if tipo == 'amarelo' else '#d8d8d8'}; }}")
+        css.append(f"#s{n}nota {{ top:{_r(y + 24)}px; color:{'#2a2200' if tipo == 'amarelo' else '#f1f1f1'}; }}")
         js.append(f'tl.fromTo("#s{n}nota",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},{L(nt["em"])});')
     if c.get("botao"):
         bt = c["botao"]
@@ -221,8 +241,8 @@ def cena(props, n, c):
     #root .cxbg {{ position:absolute; left:0; right:0; top:.04em; bottom:-.02em; background:{caixa_bg}; border-radius:.06em;
       transform-origin:0 50%; box-shadow:0 14px 30px rgba(0,0,0,.35); }}
     #root .cxt {{ position:relative; }}
-    #root .nota {{ position:absolute; left:140px; right:140px; text-align:center; font-family:"Playfair Display"; font-style:italic;
-      font-size:40px; line-height:1.2; opacity:0; }}
+    #root .nota {{ position:absolute; left:90px; right:90px; text-align:center; font-family:"Playfair Display"; font-style:italic;
+      font-size:48px; line-height:1.22; opacity:0; }}
     #root .btn {{ position:absolute; left:110px; right:110px; height:104px; border-radius:60px; background:{TINTA};
       display:flex; align-items:center; justify-content:center; font-family:Montserrat; font-weight:800; font-size:50px; color:{AMARELO};
       box-shadow:0 18px 40px rgba(0,0,0,.35); opacity:0; }}
@@ -300,6 +320,13 @@ def raiz(props):
     for z in cam.get("zoom", []):
         t, escala, d = z[:3]
         js.append(f'tl.fromTo("#campunch",{{scale:1}},{{scale:{_r(1 + float(escala))},duration:{d},yoyo:true,repeat:1,ease:"power3.out",immediateRender:false}},{_r(t)});')
+    f = _faixa(props)
+    if f:
+        faixa_css = (f"#camwrap {{ top:{f[0]}px; height:{f[1]}px; bottom:auto; border-top:6px solid {AMARELO};"
+                     f" border-bottom:6px solid {AMARELO}; box-shadow:0 30px 80px rgba(0,0,0,.7); }}")
+        fundocam_html = '<div id="fundocam" data-layout-ignore style="z-index:0"></div>'
+    else:
+        faixa_css, fundocam_html = "", ""
     hosts = []
     for n, c in enumerate(props["cenas"]):
         a, b = float(c["inicio"]), float(c["fim"])
@@ -321,12 +348,16 @@ def raiz(props):
       html, body {{ width:{LARGURA}px; height:{ALTURA}px; overflow:hidden; background:#000; }}
       #root {{ position:relative; width:{LARGURA}px; height:{ALTURA}px; overflow:hidden; }}
       #camwrap {{ position:absolute; inset:0; overflow:hidden; }}
+      #fundocam {{ position:absolute; inset:0; background: radial-gradient(circle at 15% 8%, rgba(255,214,10,.16) 0, rgba(255,214,10,0) 30%),
+        radial-gradient(circle at 88% 75%, rgba(255,214,10,.08) 0, rgba(255,214,10,0) 28%), radial-gradient(ellipse 80% 70% at 50% 45%, #1a1a1a 0%, {PRETO} 70%, #000 100%); }}
+      {faixa_css}
       #camzoom, #campunch {{ position:absolute; inset:0; transform-origin:{foco}; }}
       #aula {{ position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{LARGURA}" data-height="{ALTURA}">
+      {fundocam_html}
       <div id="camwrap" style="z-index:1">
         <div id="camzoom"><div id="campunch">
           <video id="aula" class="clip" src="assets/aula.mp4" data-start="0" data-duration="{dur}" data-track-index="0" muted playsinline></video>

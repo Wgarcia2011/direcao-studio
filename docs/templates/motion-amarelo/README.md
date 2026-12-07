@@ -14,10 +14,11 @@ Pedido no chat: **"Use o template Motion Amarelo no vídeo \<link\> \<trecho\>"*
 | Fundos | amarelo `#FFD60A` com brilhos e vinheta (texto preto) ou preto com brilho amarelo (texto branco); entram com cortina de baixo para cima (`entrada: "cortina"`, padrão) ou corte seco (`"corte"`) |
 | Linha de apoio | Playfair Display itálica, palavra a palavra (`italico`) |
 | Palavras gigantes | Montserrat 900 com sombra longa; o tamanho se ajusta à largura; cada palavra sobe de baixo com desfoque; o bloco se recentra a cada linha nova (`linhas`) |
-| Ênfase | `[PALAVRA]` dentro da linha vira caixa: preta com texto amarelo no fundo amarelo, amarela com texto preto no preto e na câmera |
+| Ênfase | `[PALAVRA]` dentro da linha vira caixa (pontuação colada, como `[BATEU]?`, entra na caixa): preta com texto amarelo no fundo amarelo, amarela com texto preto no preto e na câmera |
 | Fundo vazado | palavra gigante só com contorno passando no topo (`fundo_palavra`) |
 | Extras | `nota` (itálico pequeno) e `botao` (pílula preta, cursor entra e clica) |
 | Câmera | vídeo em tela cheia; cada volta à câmera alterna enquadramento aberto/fechado (1,14×) com leve aproximação; `camera.zoom` dá socos de ênfase `[t, +escala, duração]`; até 3 linhas no peito, abaixo do queixo (y = 1060), nunca sobre o rosto |
+| Modo faixa | `camera.layout: "faixa"` + `camera.aspecto` (ex.: 1080/768) + `recorte`: para fonte repostada ou de baixa resolução, a aula aparece inteira numa faixa de 1080 px no alto (y = 300, bordas amarelas), sem ampliar, sobre fundo preto com brilho; o texto da câmera fica logo abaixo da faixa. Usado no Corte 57 (Short com tarjas) |
 | Legenda | pílula preta em y = 1560, 2–3 palavras, palavra falada em amarelo, palavras-chave ficam amarelas |
 
 ## Props

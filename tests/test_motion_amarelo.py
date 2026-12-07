@@ -40,3 +40,10 @@ class MotionAmareloTest(unittest.TestCase):
         self.assertTrue(any("fora da cena" in e for e in amarelo.validar(self.props)))
         with self.assertRaises(ValueError):
             amarelo.gerar(self.props)
+
+    def test_modo_faixa(self):
+        self.props["camera"].update(layout="faixa", aspecto=1080 / 768)
+        arq = amarelo.gerar(self.props)
+        self.assertIn("#camwrap { top:300px; height:768.0px;", arq["index.html"])
+        self.assertIn("top:1112.0px", arq["compositions/cena1.html"])
+        self.assertEqual(amarelo._partes("TU [BATEU]?"), [("TU", False), ("BATEU?", True)])
