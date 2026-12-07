@@ -456,6 +456,22 @@
     "check": false
   },
   {
+    "id": "gogo-elaine",
+    "category": "Animação",
+    "title": "Gogo-Elaine",
+    "description": "Corte vertical 9:16 de aula com motion neon roxo/magenta: card da aula com borda brilhante, título com glitch, palavras gigantes com eco, legenda karaokê, quadros de comparação com foco/desfoque e recapitulação; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/gogo-elaine/README.md em {videos}. Transcreva com tempo por palavra, proponha entrada, saída, título, palavras do topo, os dois quadros de comparação e a recapitulação sem mudar o sentido da fala, e aguarde minha aprovação. Monte o props.json numa pasta fora do Git, rode validar, montar e checar, abra o preview e só renderize depois que eu aprovar a amostra.",
+    "check": false
+  },
+  {
+    "id": "antes-agora-neon",
+    "category": "Animação",
+    "title": "ANTES × AGORA NEON",
+    "description": "Corte vertical 9:16 \"N mudanças\" com motion neon verde × vermelho em fundo preto: contador gigante de vidro, um bloco animado por mudança (lista, números com balança, cartão que se divide), professor só onde a fonte tem câmera e legenda branca com palavra falada em verde; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/antes-agora-neon/README.md em {videos}. Transcreva com tempo por palavra, veja onde a fonte tem câmera, proponha os trechos (30 a 60 s), a abertura, as mudanças com o tipo de bloco de cada uma e o fecho sem mudar o sentido da fala, e aguarde minha aprovação. Monte o props.json numa pasta fora do Git, rode validar, montar e checar, abra o preview e só renderize depois que eu aprovar a amostra.",
+    "check": false
+  },
+  {
     "id": "cartoon-25d-articulado",
     "category": "Animação",
     "title": "CARTOON 2,5D ARTICULADO",

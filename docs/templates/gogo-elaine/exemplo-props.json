@@ -1,0 +1,31 @@
+{
+ "_sobre": "Exemplo sintético do template Gogo-Elaine (texto fictício). Tempos em segundos do corte. Troque fonte, entrada, saída, recorte, textos e tempos pelos do seu vídeo.",
+ "fonte": "aula.mp4",
+ "entrada": 0.0,
+ "saida": 16.0,
+ "duracao": 16.0,
+ "recorte": "1080:768:0:576",
+ "titulo": {"kicker": "NUNCA MAIS CONFUNDA", "linha1": "PLANEJAR", "separador": "×", "linha2": "EXECUTAR", "fim": 2.6, "glitch_em": [1.4]},
+ "topo": [
+  {"inicio": 2.8, "entra_grande": 3.1, "fim": 4.4, "pequeno": "E NA", "grande": "PRÁTICA?", "estilo": "branco"},
+  {"inicio": 4.6, "entra_grande": 5.0, "fim": 7.8, "pequeno": "TODO", "grande": "DIA", "estilo": "eco", "pulsos": [5.6, 6.2, 6.8, 7.4]}
+ ],
+ "comparacao": {"inicio": 8.0, "fim": 12.6, "troca_foco": 10.2, "juntas": 11.8, "linhas": [
+  {"tag": "PASSO 1", "titulo": "PLANEJAR", "pilula": "UMA VEZ POR SEMANA", "cor": "vermelho", "icone": "documento", "icone_em": 8.6, "pilula_em": 9.2},
+  {"tag": "PASSO 2", "titulo": "EXECUTAR", "pilula": "TODO DIA", "cor": "verde", "icone": "ondas", "icone_em": 10.3, "pilula_em": 10.8, "pulsos": [10.8, 11.3, 11.8]}
+ ]},
+ "recap": {"inicio": 12.4, "linhas": [
+  {"titulo": "PLANEJAR", "pilula": "UMA VEZ POR SEMANA", "cor": "vermelho"},
+  {"titulo": "EXECUTAR", "pilula": "TODO DIA", "cor": "verde"}
+ ], "pulsos": [14.0, 14.6]},
+ "camera": {"foco_zoom": "74% 30%", "card_topo": [8.0, 12.4], "zoom": [[5.0, 1.4, 0.35], [7.6, 1, 0.5], [13.4, 1.35, 0.8, "power2.inOut"]]},
+ "legenda": {"palavras_chave": ["planejar", "executar", "dia,"], "grupos": [
+  [0.15, 1.3, "Primeiro@0.2|você@0.6|precisa@0.9"],
+  [1.3, 2.7, "planejar@1.4|a@2.0|semana@2.2"],
+  [2.8, 4.4, "e@2.9|na@3.0|prática@3.1"],
+  [4.6, 7.8, "todo@4.7|dia,@5.0|todo@5.5|dia,@5.6|todo@6.1|dia,@6.2"],
+  [8.0, 10.2, "planejar@8.5|uma@9.0|vez@9.3|por@9.6|semana@9.8"],
+  [10.2, 12.3, "executar@10.3|todo@11.0|dia,@11.3"],
+  [12.4, 16.0, "e@12.5|não@12.8|esquece@13.2|mais@13.9"]
+ ]}
+}
