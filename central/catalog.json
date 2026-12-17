@@ -456,6 +456,22 @@
     "check": false
   },
   {
+    "id": "gogo-elaine",
+    "category": "Animação",
+    "title": "Gogo-Elaine",
+    "description": "Corte vertical 9:16 de aula com motion neon roxo/magenta: card da aula com borda brilhante, título com glitch, palavras gigantes com eco, legenda karaokê, quadros de comparação com foco/desfoque e recapitulação; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/gogo-elaine/README.md em {videos}. Transcreva com tempo por palavra, proponha entrada, saída, título, palavras do topo, os dois quadros de comparação e a recapitulação sem mudar o sentido da fala, e aguarde minha aprovação. Monte o props.json numa pasta fora do Git, rode validar, montar e checar, abra o preview e só renderize depois que eu aprovar a amostra.",
+    "check": false
+  },
+  {
+    "id": "antes-agora-neon",
+    "category": "Animação",
+    "title": "ANTES × AGORA NEON",
+    "description": "Corte vertical 9:16 \"N mudanças\" com motion neon verde × vermelho em fundo preto: contador gigante de vidro, um bloco animado por mudança (lista, números com balança, cartão que se divide), professor só onde a fonte tem câmera e legenda branca com palavra falada em verde; aprovado em entrega real.",
+    "prompt": "Use o template de docs/templates/antes-agora-neon/README.md em {videos}. Transcreva com tempo por palavra, veja onde a fonte tem câmera, proponha os trechos (30 a 60 s), a abertura, as mudanças com o tipo de bloco de cada uma e o fecho sem mudar o sentido da fala, e aguarde minha aprovação. Monte o props.json numa pasta fora do Git, rode validar, montar e checar, abra o preview e só renderize depois que eu aprovar a amostra.",
+    "check": false
+  },
+  {
     "id": "cartoon-25d-articulado",
     "category": "Animação",
     "title": "CARTOON 2,5D ARTICULADO",
@@ -469,6 +485,14 @@
     "title": "CIDADE CARTOON",
     "description": "Mescla 9:16: cenário 3D low-poly do CIDADE DE BLOQUINHOS com personagens 2D articulados do CARTOON 2,5D, placas-rótulo na palavra, chicote entre ideias e legenda dourada; sem Kie; aprovado em entrega real (Corte 11, 05/12/2026).",
     "prompt": "Use o template de docs/templates/cidade-cartoon/README.md em {videos}. Proponha a fala/roteiro e o plano de palco (um cenário por ideia) e aguarde minha aprovação. Desenhe o personagem e me mostre a folha de peças; monte a cena, me mostre a folha de 20 quadros e só então renderize tudo e gere a amostra com h264_nvenc. Nada de exportar ou publicar sem eu aprovar a amostra.",
+    "check": false
+  },
+  {
+    "id": "capas",
+    "category": "Animação",
+    "title": "Capas · dez estilos",
+    "description": "Capa 9:16 a partir de um quadro do vídeo: Título Misto, Palavra Laranja, Rabisco na Parede, Olhando o Card, Bloco Creme, Pincel Torto, Prova na Mão, Notícia Comentada, Plaquinhas 3D e Tarja Secreta. O texto nunca cobre o rosto.",
+    "prompt": "Use os templates de docs/templates/capas/README.md em {videos}. Escolha quadros limpos, proponha três textos curtos (3 a 6 palavras) e os estilos que combinam com a fala, gere três opções de capa e me mostre lado a lado para eu escolher. Não publique nada.",
     "check": false
   }
 ]

@@ -18,20 +18,20 @@ export type CorteBloquinhosProps = {
   alturaRosto?: number;
   palavras: Palavra[];
   rebobinar: Rebobinar[];
-  pergunta?: {titulo: string; texto: string; ate: number}; // ate em segundos
+  pergunta?: {titulo: string; texto: string; ate: number; topo?: number}; // ate em segundos; topo em px (padrão 46)
   topoLegenda?: number;
 };
 
 const FONTE = 'BloqSora, "Arial Black", Impact, sans-serif';
 
-const Pergunta: React.FC<{titulo: string; texto: string; ate: number}> = ({titulo, texto, ate}) => {
+const Pergunta: React.FC<{titulo: string; texto: string; ate: number; topo?: number}> = ({titulo, texto, ate, topo = 46}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const sai = ate * fps - f;
   if (sai < -1) return null;
   const s = interpolate(f, [0, 6, 10], [0.5, 1.06, 1], {extrapolateRight: 'clamp'}) * interpolate(sai, [0, 6], [0.3, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const o = interpolate(sai, [0, 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', top: 46, left: 70, right: 70, opacity: o, transform: `scale(${s}) rotate(-1.5deg)`, transformOrigin: '50% 0%'}}>
+    <div style={{position: 'absolute', top: topo, left: 70, right: 70, opacity: o, transform: `scale(${s}) rotate(-1.5deg)`, transformOrigin: '50% 0%'}}>
       <div style={{background: '#FFFFFF', border: '9px solid #0E0E0E', borderRadius: 30, boxShadow: '0 12px 0 rgba(0,0,0,.35)', overflow: 'hidden'}}>
         <div style={{background: '#FFD21F', borderBottom: '7px solid #0E0E0E', padding: '10px 0', textAlign: 'center',
           fontFamily: FONTE, fontSize: 40, color: '#0E0E0E', letterSpacing: '0.06em'}}>{titulo}</div>

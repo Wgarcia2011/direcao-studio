@@ -1,0 +1,90 @@
+{
+ "_sobre": "Exemplo sintético do template MOTION AMARELO (sem mídia).",
+ "duracao": 6.0,
+ "camera": {
+  "foco_zoom": "50% 34%",
+  "zoom": [
+   [
+    4.2,
+    0.06,
+    0.2
+   ]
+  ]
+ },
+ "cenas": [
+  {
+   "tipo": "preto",
+   "inicio": 0,
+   "fim": 2.0,
+   "entrada": "corte",
+   "fundo_palavra": "PLANO",
+   "italico": {
+    "texto": "Lembrando que",
+    "em": 0
+   },
+   "linhas": [
+    {
+     "texto": "O [PLANO]",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "tipo": "camera",
+   "inicio": 2.0,
+   "fim": 4.0,
+   "linhas": [
+    {
+     "texto": "NÃO TEM",
+     "em": 2.1
+    },
+    {
+     "texto": "[CRISE]",
+     "em": 2.5
+    }
+   ]
+  },
+  {
+   "tipo": "amarelo",
+   "inicio": 4.0,
+   "fim": 6.0,
+   "fundo_palavra": "FCC",
+   "linhas": [
+    {
+     "texto": "COM A [FCC]",
+     "em": 4.1
+    }
+   ],
+   "nota": {
+    "texto": "Exemplo de nota.",
+    "em": 4.4
+   },
+   "botao": {
+    "texto": "Salva pra revisar",
+    "em": 4.6
+   }
+  }
+ ],
+ "legenda": {
+  "palavras_chave": [
+   "FCC"
+  ],
+  "grupos": [
+   [
+    0.0,
+    2.0,
+    "Lembrando@0.10|que@0.50"
+   ],
+   [
+    2.0,
+    4.0,
+    "não@2.10|tem@2.30|crise@2.50"
+   ],
+   [
+    4.0,
+    6.0,
+    "com@4.10|a@4.30|FCC@4.50"
+   ]
+  ]
+ }
+}

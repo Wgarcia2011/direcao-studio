@@ -11,6 +11,7 @@ import {LegendaCinetica,legendaCineticaDemo,validateLegendaCinetica} from './Leg
 import {LegendaPalavraAzul,legendaPalavraAzulDemo,validateLegendaPalavraAzul} from './LegendaPalavraAzul';
 import {LegendaElaineYoutube,legendaElaineYoutubeDemo,validateLegendaElaineYoutube,LEY_FPS,LEY_W,LEY_H} from './LegendaElaineYoutube';
 import {CardTituloTopo,cardTituloTopoDemo,validateCardTituloTopo} from './CardTituloTopo';
+import {StickerPop,stickerPopDemo,validateStickerPop} from './StickerPop';
 
 export const Root: React.FC = () => <>
   <Composition id="DirecaoMotion" component={Motion} width={1080} height={1920}
@@ -43,5 +44,8 @@ export const Root: React.FC = () => <>
   <Composition id="CardTituloTopo" component={CardTituloTopo} width={1080} height={1920}
     fps={60000/1001} durationInFrames={387} defaultProps={cardTituloTopoDemo}
     calculateMetadata={({props})=>{validateCardTituloTopo(props);const fps=props.fps??60000/1001;return {fps,durationInFrames:Math.max(1,Math.round(props.duration*fps))};}}/>
+  <Composition id="StickerPop" component={StickerPop} width={1080} height={1920}
+    fps={30} durationInFrames={120} defaultProps={stickerPopDemo}
+    calculateMetadata={({props})=>{validateStickerPop(props);return {durationInFrames:Math.max(1,Math.round(props.duration*30))};}}/>
   <BibliotecaCompositions/>
 </>;
