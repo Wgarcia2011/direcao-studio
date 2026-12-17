@@ -30,6 +30,16 @@ ainda não possuem composição ou render validado.
 | [ANTES × AGORA NEON](antes-agora-neon/README.md) | 9:16 | corte "N mudanças" de aula ou live: fundo preto com brilho verde × vermelho e grade, contador gigante de vidro, um bloco animado por mudança (lista que cresce, número que cai com piscada e balança, cartão que se parte em dois), professor em tela cheia só onde a fonte tem câmera e legenda branca com a palavra falada em verde; −14 LUFS, área livre do Reels; aprovado numa entrega real (Corte 16, 43,9 s) em 06/12/2026 | HyperFrames + ffmpeg | Animação → ANTES × AGORA NEON |
 | [Editorial Film](editorial-film/README.md) | 9:16 | película, tipografia, legendas e painel com fotos; amostra sintética de 12 s | HyperFrames; requer pacote privado local | Animação → Editorial Film |
 
+## Capas
+
+[Capas · dez estilos](capas/README.md), 9:16, a partir de um quadro do vídeo, com o texto sempre fora do rosto:
+**TÍTULO MISTO** (letras misturadas, branco), **PALAVRA LARANJA** (palavra-chave enorme), **RABISCO NA PAREDE**
+(letra riscada), **OLHANDO O CARD** (reação a outro vídeo), **BLOCO CREME** (frase em bloco, fundo esverdeado),
+**PINCEL TORTO** (pincel inclinado com desenho), **PROVA NA MÃO** (objeto que prova a fala), **NOTÍCIA COMENTADA**
+(foto, número e comentarista recortado), **PLAQUINHAS 3D** (placas em relevo, paletas café e Esquadrão) e
+**TARJA SECRETA** (linha vermelha e emoji). Criados em 17/12/2026; estilos aprovados no mesmo dia (12 exemplos); falta a primeira capa publicada.
+Pedido na central: Animação → Capas · dez estilos.
+
 ## Biblioteca de motion
 
 [Blender 3D](../BLENDER.md): bases sintéticas de elementos, personagem

@@ -1,0 +1,8 @@
+[
+  {"template": "plaquinhas-3d", "paleta": "esquadrao", "fundo": "quadro.png", "foco": [0.5, 0.5], "descer": 420,
+   "texto": "se você é|**concurseiro(a)**|*iniciante*|pega essa dica", "saida": "capas/plaquinhas"},
+  {"template": "tarja-secreta", "fundo": "quadro.png", "emoji": "🤫",
+   "texto": "Dica SECRETA|**Para GABARITAR**|Constitucional!", "saida": "capas/tarja"},
+  {"template": "titulo-misto", "fundo": "quadro.png", "descer": 260,
+   "texto": "Pare de|**Decorar** _a_|*Lei Seca*", "saida": "capas/titulo-misto"}
+]
