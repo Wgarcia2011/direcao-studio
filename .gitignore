@@ -66,3 +66,7 @@ editor/src/crates/concat-media/fixtures/*.ts
 *.glb
 *.gltf
 **/.blender-user/
+
+# Arsenal de falas: dados (legendas de terceiros) ficam fora do Git.
+/busca-canal/
+*.vtt
